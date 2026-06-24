@@ -1,0 +1,68 @@
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col fixed left-0 top-0 bottom-0 z-50 h-full w-64 bg-inverse-surface shadow-xl">
+
+  <!-- Brand / Logo -->
+  <div class="p-6">
+    <img
+      [src]="logoUrl"
+      alt="Dream House Decor Admin Avatar"
+      class="w-full h-auto object-contain mb-2 brightness-0 invert"
+    />
+    <h1 class="font-headline-md text-headline-md text-surface-bright">Dream House Decor</h1>
+    <p class="font-body-md text-label-md text-surface-variant opacity-80">Admin Management</p>
+  </div>
+
+  <!-- New Product Button -->
+  <div class="px-4 pb-4">
+    <p-button
+      label="New Product"
+      icon="pi pi-plus"
+      styleClass="w-full justify-content-center bg-primary-container border-none text-surface-bright font-label-md text-label-md shadow-md hover:opacity-90 transition-all"
+      (onClick)="onNewProduct()"
+    ></p-button>
+  </div>
+
+  <!-- Main Nav -->
+  <ul class="flex-1 overflow-y-auto py-2">
+    <li *ngFor="let item of mainNavItems">
+      <a
+        pRipple
+        [routerLink]="item.route"
+        routerLinkActive="bg-primary-container text-surface-bright scale-[0.98]"
+        [routerLinkActiveOptions]="{ exact: false }"
+        class="flex items-center gap-3 text-surface-variant hover:text-surface-bright rounded-xl px-4 py-3 mx-2 transition-all duration-200 hover:bg-white/5"
+      >
+        <i class="{{ item.icon }} text-[18px]"></i>
+        <span class="font-label-md text-label-md">{{ item.label }}</span>
+      </a>
+    </li>
+  </ul>
+
+  <!-- Bottom Nav -->
+  <div class="border-t border-white/10 p-4">
+    <ul class="space-y-1">
+      <li *ngFor="let item of bottomNavItems">
+        <a
+          pRipple
+          [routerLink]="item.route"
+          routerLinkActive="bg-primary-container text-surface-bright"
+          class="flex items-center gap-3 text-surface-variant hover:text-surface-bright px-4 py-3 mx-2 hover:bg-white/5 transition-all duration-200"
+        >
+          <i class="{{ item.icon }} text-[18px]"></i>
+          <span class="font-label-md text-label-md">{{ item.label }}</span>
+        </a>
+      </li>
+      <li>
+        <a
+          pRipple
+          href="#"
+          (click)="onLogout(); $event.preventDefault()"
+          class="flex items-center gap-3 text-surface-variant hover:text-surface-bright px-4 py-3 mx-2 hover:bg-white/5 transition-all duration-200"
+        >
+          <i class="pi pi-sign-out text-[18px]"></i>
+          <span class="font-label-md text-label-md">Log Out</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
