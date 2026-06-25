@@ -6,13 +6,15 @@ import Aura from '@primeuix/themes/aura';
 
 import { routes } from './app.routes';
 
+import MyPreset from '../theme/my-preset';
+
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     providePrimeNG({
             theme: {
-                preset: Aura
+                preset: MyPreset
             }
         })
   ]

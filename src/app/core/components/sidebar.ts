@@ -14,8 +14,7 @@ interface NavItem {
   selector: 'app-sidebar',
   standalone: true,
   imports: [CommonModule, RouterModule, ButtonModule, RippleModule],
-  templateUrl: './sidebar.html',
-  styleUrls: ['./sidebar.css']
+  templateUrl: './sidebar.html'
 })
 export class SidebarComponent {
   logoUrl =
