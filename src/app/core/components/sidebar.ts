@@ -21,15 +21,15 @@ export class SidebarComponent {
     'https://lh3.googleusercontent.com/aida/AP1WRLvAICwuD1q3r_fGPeOpI4ifu__TySsb1KYG8khg28LL-WzE_sKpKwsXoQnfqY-69RHsfiXG4wouEV4K7rXVrQiZJXxv-pcWvI4MG6npJg-8xshn1lV8l38NQGVQe7F44mYP6n45mawHxRKLBdBjFN2W8DUl4frfRMe3mpOR1pE07In5P2Nf6CLmFZkYTCHNvopLH7_YxYh1SurBnkUp7VgacYq9QVkTy9x0mQM4Z1aKDlHEhpzuEw2xRzWr';
 
   mainNavItems: NavItem[] = [
-    { icon: 'pi pi-th-large', label: 'Dashboard', route: '/dashboard' },
-    { icon: 'pi pi-inbox', label: 'Products', route: '/products' },
-    { icon: 'pi pi-verified', label: 'Brands', route: '/brands' },
-    { icon: 'pi pi-tags', label: 'Categories', route: '/categories' },
-    { icon: 'pi pi-sitemap', label: 'Parent Categories', route: '/parent-categories' }
+    { icon: 'fa-solid fa-gauge-high', label: 'Dashboard', route: '/dashboard' },
+    { icon: 'fa-solid fa-box-open', label: 'Products', route: '/products' },
+    { icon: 'fa-solid fa-copyright', label: 'Brands', route: '/brands' },
+    { icon: 'fa-solid fa-tags', label: 'Categories', route: '/categories' },
+    { icon: 'fa-solid fa-folder-tree', label: 'Parent Categories', route: '/parent-categories' }
   ];
 
   bottomNavItems: NavItem[] = [
-    { icon: 'pi pi-cog', label: 'Settings', route: '/settings' }
+    { icon: 'fa-solid fa-gear', label: 'Settings', route: '/settings' }
   ];
 
   onNewProduct(): void {
