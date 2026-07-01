@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { RouterModule, RouterLink, RouterLinkActive } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { RippleModule } from 'primeng/ripple';
 
@@ -13,7 +13,7 @@ interface NavItem {
 @Component({
   selector: 'app-sidebar',
   standalone: true,
-  imports: [CommonModule, RouterModule, ButtonModule, RippleModule],
+  imports: [CommonModule, RouterModule, ButtonModule, RippleModule, RouterLink, RouterLinkActive],
   templateUrl: './sidebar.html'
 })
 export class SidebarComponent {
@@ -21,8 +21,8 @@ export class SidebarComponent {
     'https://lh3.googleusercontent.com/aida/AP1WRLvAICwuD1q3r_fGPeOpI4ifu__TySsb1KYG8khg28LL-WzE_sKpKwsXoQnfqY-69RHsfiXG4wouEV4K7rXVrQiZJXxv-pcWvI4MG6npJg-8xshn1lV8l38NQGVQe7F44mYP6n45mawHxRKLBdBjFN2W8DUl4frfRMe3mpOR1pE07In5P2Nf6CLmFZkYTCHNvopLH7_YxYh1SurBnkUp7VgacYq9QVkTy9x0mQM4Z1aKDlHEhpzuEw2xRzWr';
 
   mainNavItems: NavItem[] = [
-    { icon: 'fa-solid fa-gauge-high', label: 'Dashboard', route: '/dashboard' },
-    { icon: 'fa-solid fa-box-open', label: 'Products', route: '/products' },
+    { icon: 'fa-solid fa-gauge-high', label: 'Panel de Control', route: '/admin/panel-control' },
+    { icon: 'fa-solid fa-box-open', label: 'Products', route: '/admin/product' },
     { icon: 'fa-solid fa-copyright', label: 'Brands', route: '/brands' },
     { icon: 'fa-solid fa-tags', label: 'Categories', route: '/categories' },
     { icon: 'fa-solid fa-folder-tree', label: 'Parent Categories', route: '/parent-categories' }

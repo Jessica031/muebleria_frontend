@@ -1,347 +1,144 @@
-<!DOCTYPE html>
+<div class="p-6 md:p-10 max-w-[1440px] mx-auto w-full">
+  <!-- Page Header & Actions -->
+  <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+    <div>
+      <h2 class="text-2xl font-bold text-surface-900 dark:text-surface-0">Products Management</h2>
+      <p class="text-sm text-surface-500 mt-1">Manage your catalog, inventory, and pricing.</p>
+    </div>
 
-<html lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Products Management | Dream House Decor</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "on-tertiary-fixed": "#2e1500",
-                        "primary": "#2d0e01",
-                        "on-surface": "#2d1600",
-                        "tertiary-container": "#452300",
-                        "on-background": "#2d1600",
-                        "surface-dim": "#ffd2aa",
-                        "error-container": "#ffdad6",
-                        "on-error-container": "#93000a",
-                        "secondary-fixed-dim": "#fbb980",
-                        "on-secondary-fixed": "#2e1500",
-                        "secondary-fixed": "#ffdcc1",
-                        "on-tertiary-fixed-variant": "#683c11",
-                        "surface-bright": "#fff8f5",
-                        "surface-container": "#ffeada",
-                        "background": "#fff8f5",
-                        "on-primary-fixed-variant": "#663c27",
-                        "surface-container-lowest": "#ffffff",
-                        "primary-container": "#46220f",
-                        "error": "#ba1a1a",
-                        "on-secondary-container": "#79491b",
-                        "outline": "#84746d",
-                        "surface-container-low": "#fff1e8",
-                        "surface-tint": "#81533d",
-                        "on-error": "#ffffff",
-                        "on-primary": "#ffffff",
-                        "surface-variant": "#ffdcbf",
-                        "primary-fixed-dim": "#f6b99d",
-                        "secondary": "#855324",
-                        "inverse-surface": "#472a0a",
-                        "tertiary-fixed": "#ffdcc1",
-                        "primary-fixed": "#ffdbcc",
-                        "inverse-primary": "#f6b99d",
-                        "surface-container-high": "#ffe3cd",
-                        "on-tertiary-container": "#c08755",
-                        "on-primary-fixed": "#321203",
-                        "inverse-on-surface": "#ffeee1",
-                        "on-primary-container": "#bd876d",
-                        "tertiary": "#281200",
-                        "surface-container-highest": "#ffdcbf",
-                        "on-secondary": "#ffffff",
-                        "on-surface-variant": "#51443e",
-                        "on-secondary-fixed-variant": "#693c0e",
-                        "outline-variant": "#d6c3bb"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
-                    },
-                    "spacing": {
-                        "margin-mobile": "16px",
-                        "md": "16px",
-                        "xl": "40px",
-                        "lg": "24px",
-                        "base": "4px",
-                        "xs": "4px",
-                        "gutter": "24px",
-                        "sm": "8px",
-                        "margin-desktop": "32px",
-                        "container-max": "1440px"
-                    },
-                    "fontFamily": {
-                        "headline-lg": ["Libre Caslon Text"],
-                        "body-md": ["Plus Jakarta Sans"],
-                        "headline-lg-mobile": ["Libre Caslon Text"],
-                        "headline-md": ["Libre Caslon Text"],
-                        "label-md": ["Plus Jakarta Sans"],
-                        "body-lg": ["Plus Jakarta Sans"],
-                        "label-sm": ["Plus Jakarta Sans"]
-                    },
-                    "fontSize": {
-                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
-                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
-                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "700" }],
-                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
-                        "label-md": ["14px", { "lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "600" }],
-                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
-                        "label-sm": ["12px", { "lineHeight": "1.4", "fontWeight": "700" }]
-                    }
-                }
-            }
-        }
-    </script>
-</head>
-<body class="bg-background text-on-surface font-body-md antialiased min-h-screen flex">
-<!-- SideNavBar -->
-<nav class="fixed left-0 top-0 bottom-0 flex flex-col z-50 bg-inverse-surface shadow-md docked left-0 h-full w-64 hidden md:flex">
-<div class="p-6">
-<h1 class="font-headline-lg text-headline-lg font-bold text-surface-container-lowest">Dream House Decor</h1>
-<p class="font-label-md text-label-md text-surface-variant mt-1">Admin Management</p>
+    <div class="flex items-center gap-3 w-full md:w-auto">
+      <!-- Category filter -->
+      <div class="relative flex-1 md:w-48">
+        <select
+          [(ngModel)]="filters.category"
+          (ngModelChange)="onFilterChange()"
+          class="w-full appearance-none pl-4 pr-10 py-2 border border-surface-200 dark:border-surface-700
+                 rounded-lg bg-surface-0 dark:bg-surface-900 text-surface-900 dark:text-surface-0 text-sm
+                 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors"
+        >
+          <option value="">All Categories</option>
+          <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+        </select>
+        <i class="fa-solid fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-surface-500 text-xs pointer-events-none"></i>
+      </div>
+
+      <!-- Status filter -->
+      <div class="relative flex-1 md:w-48">
+        <select
+          [(ngModel)]="filters.status"
+          (ngModelChange)="onFilterChange()"
+          class="w-full appearance-none pl-4 pr-10 py-2 border border-surface-200 dark:border-surface-700
+                 rounded-lg bg-surface-0 dark:bg-surface-900 text-surface-900 dark:text-surface-0 text-sm
+                 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors"
+        >
+          <option value="">Status: All</option>
+          <option value="active">Active</option>
+          <option value="draft">Draft</option>
+          <option value="out_of_stock">Out of Stock</option>
+        </select>
+        <i class="fa-solid fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-surface-500 text-xs pointer-events-none"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data Table Card -->
+  <div class="bg-surface-0 dark:bg-surface-900 border border-surface-200 dark:border-surface-700 rounded-xl overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="bg-surface-50 dark:bg-surface-800 border-b border-surface-200 dark:border-surface-700">
+            <th class="py-4 px-6 text-xs font-bold text-surface-500 uppercase tracking-wider w-24">Image</th>
+            <th class="py-4 px-6 text-xs font-bold text-surface-500 uppercase tracking-wider">Product Name</th>
+            <th class="py-4 px-6 text-xs font-bold text-surface-500 uppercase tracking-wider">Category</th>
+            <th class="py-4 px-6 text-xs font-bold text-surface-500 uppercase tracking-wider">Price</th>
+            <th class="py-4 px-6 text-xs font-bold text-surface-500 uppercase tracking-wider">Stock</th>
+            <th class="py-4 px-6 text-xs font-bold text-surface-500 uppercase tracking-wider text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="text-sm divide-y divide-surface-200 dark:divide-surface-700">
+          <tr
+            *ngFor="let product of filteredProducts"
+            class="hover:bg-surface-50 dark:hover:bg-surface-800 transition-colors h-14"
+          >
+            <td class="py-3 px-6">
+              <div class="w-12 h-12 rounded bg-surface-100 dark:bg-surface-800 border border-surface-200 dark:border-surface-700 overflow-hidden">
+                <img [src]="product.image" [alt]="product.name" class="w-full h-full object-cover" />
+              </div>
+            </td>
+            <td class="py-3 px-6 font-medium text-surface-900 dark:text-surface-0">{{ product.name }}</td>
+            <td class="py-3 px-6 text-surface-500">{{ product.category }}</td>
+            <td class="py-3 px-6 text-surface-900 dark:text-surface-0">{{ product.price | currency }}</td>
+            <td class="py-3 px-6">
+              <span
+                class="inline-flex items-center px-2 py-1 rounded-full text-xs font-bold"
+                [ngClass]="{
+                  'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400': product.stock > 0,
+                  'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400': product.stock === 0
+                }"
+              >
+                {{ product.stock > 0 ? product.stock + ' in stock' : 'Out of stock' }}
+              </span>
+            </td>
+            <td class="py-3 px-6 text-right">
+              <button
+                (click)="onEdit(product)"
+                class="p-1 text-surface-500 hover:text-primary transition-colors mr-2"
+              >
+                <i class="fa-solid fa-pen"></i>
+              </button>
+              <button
+                (click)="onDelete(product)"
+                class="p-1 text-surface-500 hover:text-red-500 transition-colors"
+              >
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="filteredProducts.length === 0">
+            <td colspan="6" class="py-10 px-6 text-center text-surface-500 text-sm">
+              No se encontraron productos con esos filtros.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="px-6 py-4 border-t border-surface-200 dark:border-surface-700 flex items-center justify-between">
+      <span class="text-sm text-surface-500">
+        Showing {{ pagination.from }} to {{ pagination.to }} of {{ pagination.total }} entries
+      </span>
+      <div class="flex gap-1">
+        <button
+          (click)="onPrevPage()"
+          [disabled]="pagination.page === 1"
+          class="px-3 py-1 border border-surface-200 dark:border-surface-700 rounded text-surface-500
+                 hover:bg-surface-50 dark:hover:bg-surface-800 disabled:opacity-50 transition-colors"
+        >
+          Prev
+        </button>
+        <button
+          *ngFor="let p of pagination.pages"
+          (click)="onGoToPage(p)"
+          class="px-3 py-1 border rounded transition-colors"
+          [ngClass]="
+            p === pagination.page
+              ? 'border-primary bg-primary text-white'
+              : 'border-surface-200 dark:border-surface-700 text-surface-500 hover:bg-surface-50 dark:hover:bg-surface-800'
+          "
+        >
+          {{ p }}
+        </button>
+        <button
+          (click)="onNextPage()"
+          [disabled]="pagination.page === pagination.totalPages"
+          class="px-3 py-1 border border-surface-200 dark:border-surface-700 rounded text-surface-500
+                 hover:bg-surface-50 dark:hover:bg-surface-800 disabled:opacity-50 transition-colors"
+        >
+          Next
+        </button>
+      </div>
+    </div>
+  </div>
 </div>
-<div class="px-4 pb-6">
-<button class="w-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md py-3 rounded-lg flex items-center justify-center gap-2 transition-colors">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">add</span>
-                New Product
-            </button>
-</div>
-<div class="flex-1 overflow-y-auto py-4">
-<ul class="space-y-1">
-<li>
-<a class="flex items-center gap-3 text-surface-variant hover:text-white px-4 py-3 mx-2 transition-colors hover:bg-white/10 rounded-lg" href="#">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
-<span class="font-label-md text-label-md">Dashboard</span>
-</a>
-</li>
-<li>
-<a class="flex items-center gap-3 bg-primary text-on-primary rounded-lg px-4 py-3 mx-2" href="#">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chair</span>
-<span class="font-label-md text-label-md">Products</span>
-</a>
-</li>
-<li>
-<a class="flex items-center gap-3 text-surface-variant hover:text-white px-4 py-3 mx-2 transition-colors hover:bg-white/10 rounded-lg" href="#">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">workspace_premium</span>
-<span class="font-label-md text-label-md">Brands</span>
-</a>
-</li>
-<li>
-<a class="flex items-center gap-3 text-surface-variant hover:text-white px-4 py-3 mx-2 transition-colors hover:bg-white/10 rounded-lg" href="#">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">category</span>
-<span class="font-label-md text-label-md">Categories</span>
-</a>
-</li>
-<li>
-<a class="flex items-center gap-3 text-surface-variant hover:text-white px-4 py-3 mx-2 transition-colors hover:bg-white/10 rounded-lg" href="#">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">account_tree</span>
-<span class="font-label-md text-label-md">Parent Categories</span>
-</a>
-</li>
-</ul>
-</div>
-<div class="p-4 mt-auto border-t border-white/10">
-<ul class="space-y-1">
-<li>
-<a class="flex items-center gap-3 text-surface-variant hover:text-white px-4 py-3 mx-2 transition-colors hover:bg-white/10 rounded-lg" href="#">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
-<span class="font-label-md text-label-md">Settings</span>
-</a>
-</li>
-<li>
-<a class="flex items-center gap-3 text-surface-variant hover:text-white px-4 py-3 mx-2 transition-colors hover:bg-white/10 rounded-lg" href="#">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">logout</span>
-<span class="font-label-md text-label-md">Log Out</span>
-</a>
-</li>
-</ul>
-</div>
-</nav>
-<!-- Main Content Area -->
-<main class="flex-1 md:ml-64 flex flex-col min-h-screen">
-<!-- TopAppBar -->
-<header class="flex justify-between items-center px-margin-desktop py-4 sticky top-0 bg-white z-40 border-b border-outline-variant">
-<div class="flex items-center gap-4 flex-1">
-<div class="relative w-64 md:hidden">
-<h2 class="font-headline-md text-headline-md font-bold text-primary">Dream House Decor</h2>
-</div>
-<div class="hidden md:flex relative w-96">
-<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" style="font-variation-settings: 'FILL' 0;">search</span>
-<input class="w-full pl-10 pr-4 py-2 border border-outline-variant rounded-lg bg-surface text-body-md font-body-md focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors" placeholder="Search products..." type="text"/>
-</div>
-</div>
-<div class="flex items-center gap-4">
-<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-200 rounded-full">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
-</button>
-<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-200 rounded-full">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
-</button>
-<div class="h-8 w-8 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant">
-<img alt="Administrator Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtgq4UBnC_ElNsGTE4y8DTSI858sJ92V2PSyo9JKPYQmVccVX_0J0dfJqwnkkXub0bXnAaJeN4kEP0zs9AcLLZZlzDTXVt1xFg9rk6-nBirbUFQ-ZkmXzlKHbZrlVO5Dt0sdLZqaA7lLDi2fhvnhFDOr8AwkAA0sHUdf-72qJlH8cmjiNrCh7-icpOxdZnPguWip9YUERNu7cSjFINRDzvXYI106uaXJBQdvGGoGkd-8OQHakdFWWQfPfrA0R4UHjixW737lENb4ci"/>
-</div>
-</div>
-</header>
-<!-- Page Content -->
-<div class="p-margin-desktop flex-1 max-w-[1440px] mx-auto w-full">
-<!-- Page Header & Actions -->
-<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
-<div>
-<h2 class="font-headline-lg text-headline-lg text-on-surface">Products Management</h2>
-<p class="font-body-md text-body-md text-on-surface-variant mt-1">Manage your catalog, inventory, and pricing.</p>
-</div>
-<div class="flex items-center gap-3 w-full md:w-auto">
-<div class="relative flex-1 md:w-48">
-<select class="w-full appearance-none pl-4 pr-10 py-2 border border-outline-variant rounded-lg bg-white text-body-md font-body-md focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors">
-<option value="">All Categories</option>
-<option value="living">Living Room</option>
-<option value="bedroom">Bedroom</option>
-<option value="dining">Dining</option>
-</select>
-<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" style="font-variation-settings: 'FILL' 0;">expand_more</span>
-</div>
-<div class="relative flex-1 md:w-48">
-<select class="w-full appearance-none pl-4 pr-10 py-2 border border-outline-variant rounded-lg bg-white text-body-md font-body-md focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors">
-<option value="">Status: All</option>
-<option value="active">Active</option>
-<option value="draft">Draft</option>
-<option value="out_of_stock">Out of Stock</option>
-</select>
-<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" style="font-variation-settings: 'FILL' 0;">expand_more</span>
-</div>
-</div>
-</div>
-<!-- Data Table Card -->
-<div class="bg-white border border-outline-variant rounded-xl overflow-hidden">
-<div class="overflow-x-auto">
-<table class="w-full text-left border-collapse">
-<thead>
-<tr class="bg-surface-container-low border-b border-outline-variant">
-<th class="py-4 px-6 font-label-md text-label-md text-on-surface uppercase tracking-wider w-24">Image</th>
-<th class="py-4 px-6 font-label-md text-label-md text-on-surface uppercase tracking-wider">Product Name</th>
-<th class="py-4 px-6 font-label-md text-label-md text-on-surface uppercase tracking-wider">Category</th>
-<th class="py-4 px-6 font-label-md text-label-md text-on-surface uppercase tracking-wider">Price</th>
-<th class="py-4 px-6 font-label-md text-label-md text-on-surface uppercase tracking-wider">Stock</th>
-<th class="py-4 px-6 font-label-md text-label-md text-on-surface uppercase tracking-wider text-right">Actions</th>
-</tr>
-</thead>
-<tbody class="font-body-md text-body-md divide-y divide-outline-variant">
-<!-- Row 1 -->
-<tr class="hover:bg-surface-container-low transition-colors duration-150 h-[56px]">
-<td class="py-3 px-6">
-<div class="w-12 h-12 rounded bg-surface border border-outline-variant overflow-hidden">
-<img alt="Product Image" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLtviw_FQVt-I73PQa9x4VxpFgTXgfGFQ6aBGAfipYEMZqjV96i0TSJXv7eFLApGeIeBAklUcV8-JKG2X31mTPXID-m1r2jXG262LSmR7NcFM16yVHM-0-JzpLrxWZ6KBHXePgHo3Xe6neiKRLFA6JMsNK4wdCc48ZbJ8ZJejUoHafsN_VI1kd1ikBgpS45_x7YGVYSjI3rI78FidRk5_jgnm-y__m6PO7HzvMXuNGuGjlY4PAu0bqJzt-hQ"/>
-</div>
-</td>
-<td class="py-3 px-6 font-medium text-on-surface">Minimalist White Shoe Cabinet</td>
-<td class="py-3 px-6 text-on-surface-variant">Storage</td>
-<td class="py-3 px-6">$129.99</td>
-<td class="py-3 px-6">
-<span class="inline-flex items-center px-2 py-1 rounded-full text-label-sm font-label-sm bg-secondary-fixed text-on-secondary-container">
-                                        45 in stock
-                                    </span>
-</td>
-<td class="py-3 px-6 text-right">
-<button class="p-1 text-on-surface-variant hover:text-primary transition-colors mr-2">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">edit</span>
-</button>
-<button class="p-1 text-on-surface-variant hover:text-error transition-colors">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">delete</span>
-</button>
-</td>
-</tr>
-<!-- Row 2 -->
-<tr class="hover:bg-surface-container-low transition-colors duration-150 h-[56px]">
-<td class="py-3 px-6">
-<div class="w-12 h-12 rounded bg-surface border border-outline-variant overflow-hidden">
-<img alt="Product Image" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLs8n-BCkmqcAg0CsRFG2_KzufAIgs-CvU1ZJ3FSjn5CX5FEBl94X8xz3GjuvReI4vwwcU98Da6jm7E0RxPpgd0ZF95dqoNOI6BGKVJfT6P0zSk9J6V4AzaEYJnkvCONW20LJIXfkONyYJeGJXYTanRu6n1wCFe0NQ_cL0VQxdWqPq1bJih22bYaNw_cDO8Bg3D1WwEmVUIQWiAw8aevRRmG06h1V3ZjoCwJMxbCFgpDrBgml7PaU7y6O7j5"/>
-</div>
-</td>
-<td class="py-3 px-6 font-medium text-on-surface">Modern Dark Wood Dresser</td>
-<td class="py-3 px-6 text-on-surface-variant">Bedroom</td>
-<td class="py-3 px-6">$349.00</td>
-<td class="py-3 px-6">
-<span class="inline-flex items-center px-2 py-1 rounded-full text-label-sm font-label-sm bg-secondary-fixed text-on-secondary-container">
-                                        12 in stock
-                                    </span>
-</td>
-<td class="py-3 px-6 text-right">
-<button class="p-1 text-on-surface-variant hover:text-primary transition-colors mr-2">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">edit</span>
-</button>
-<button class="p-1 text-on-surface-variant hover:text-error transition-colors">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">delete</span>
-</button>
-</td>
-</tr>
-<!-- Row 3 -->
-<tr class="hover:bg-surface-container-low transition-colors duration-150 h-[56px]">
-<td class="py-3 px-6">
-<div class="w-12 h-12 rounded bg-surface border border-outline-variant overflow-hidden">
-<img alt="Product Image" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLtWaU3nxVo4_18X2qDRqjFw4PhirfLx6BaZ3ww4m8gdw_4olGoYwp4bb3Vif_Jym_Rnrjz1WD9MqYvhalFEfRCHtXd-XqxOY4xEBu_ijQehb8I1z190B1qATU4BdAVet9PAve4JLQXwWtYREcAG9lbqPWXNLvP5EaSZGN8AY8u31lHiYExl1zG82Jn3Pr2jg27vvur6ifj9E9f__5m0XMihv7yfgA-7v6QbyNCim1PlUQ1QRis65fT4yhc"/>
-</div>
-</td>
-<td class="py-3 px-6 font-medium text-on-surface">Upholstered Dining Chair Pair</td>
-<td class="py-3 px-6 text-on-surface-variant">Dining</td>
-<td class="py-3 px-6">$189.50</td>
-<td class="py-3 px-6">
-<span class="inline-flex items-center px-2 py-1 rounded-full text-label-sm font-label-sm bg-secondary-fixed text-on-secondary-container">
-                                        28 in stock
-                                    </span>
-</td>
-<td class="py-3 px-6 text-right">
-<button class="p-1 text-on-surface-variant hover:text-primary transition-colors mr-2">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">edit</span>
-</button>
-<button class="p-1 text-on-surface-variant hover:text-error transition-colors">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">delete</span>
-</button>
-</td>
-</tr>
-<!-- Row 4 -->
-<tr class="hover:bg-surface-container-low transition-colors duration-150 h-[56px]">
-<td class="py-3 px-6">
-<div class="w-12 h-12 rounded bg-surface border border-outline-variant overflow-hidden">
-<div class="w-full h-full bg-cover bg-center" data-alt="A beautifully crafted solid oak side table with a smooth, matte finish." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAp5MLwiblcgHOSXLBF-_TnHzGmh4ymJxTbeMpNy7Y_wx6aE1i_k8MUKp3-SD4n03jtq9BuwsjoteQk53oeaISzpbywv64sfp6kAp71H28sQO11anoaNJd5hAfY88Hc5z6yQ36CYFNjGNEkVQPoqwMBQzVhp_g0kBSwHrS0y7KPbwP5ep4bRhpd55rtBK9GX_cCrVBoEDNVM4KG6rQlYvTs0OnGD5FcPrHUUN1N5PjYDJ0KSXg862t_jTp1scGEmHUBnphV9oV4Nvwy')"></div>
-</div>
-</td>
-<td class="py-3 px-6 font-medium text-on-surface">Oak Side Table</td>
-<td class="py-3 px-6 text-on-surface-variant">Living Room</td>
-<td class="py-3 px-6">$85.00</td>
-<td class="py-3 px-6">
-<span class="inline-flex items-center px-2 py-1 rounded-full text-label-sm font-label-sm bg-error-container text-on-error-container">
-                                        Out of stock
-                                    </span>
-</td>
-<td class="py-3 px-6 text-right">
-<button class="p-1 text-on-surface-variant hover:text-primary transition-colors mr-2">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">edit</span>
-</button>
-<button class="p-1 text-on-surface-variant hover:text-error transition-colors">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">delete</span>
-</button>
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-<!-- Pagination -->
-<div class="px-6 py-4 border-t border-outline-variant flex items-center justify-between bg-white">
-<span class="font-body-md text-body-md text-on-surface-variant">Showing 1 to 4 of 24 entries</span>
-<div class="flex gap-1">
-<button class="px-3 py-1 border border-outline-variant rounded text-on-surface-variant hover:bg-surface-container-low disabled:opacity-50" disabled="">Prev</button>
-<button class="px-3 py-1 border border-primary bg-primary text-on-primary rounded">1</button>
-<button class="px-3 py-1 border border-outline-variant rounded text-on-surface-variant hover:bg-surface-container-low">2</button>
-<button class="px-3 py-1 border border-outline-variant rounded text-on-surface-variant hover:bg-surface-container-low">3</button>
-<button class="px-3 py-1 border border-outline-variant rounded text-on-surface-variant hover:bg-surface-container-low">Next</button>
-</div>
-</div>
-</div>
-</div>
-</main>
-</body></html>

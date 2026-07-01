@@ -1,0 +1,28 @@
+<footer
+  class="mt-auto border-t border-surface-200 dark:border-surface-700
+         bg-surface-0 dark:bg-surface-900 px-6 md:px-10 py-6
+         flex flex-col md:flex-row justify-between items-center gap-4"
+>
+  <!-- Brand -->
+  <div class="flex flex-col items-center md:items-start">
+    <span class="text-sm font-bold text-surface-900 dark:text-surface-0">
+      Dream House Decor
+    </span>
+    <span class="text-xs text-surface-500">
+      ©  Admin Management. All rights reserved.
+    </span>
+  </div>
+
+  <!-- Links -->
+  <div class="flex items-center gap-6">
+    <ng-container *ngFor="let link of links; let last = last">
+      <a
+        [routerLink]="link.route"
+        class="text-xs font-bold text-surface-500 hover:text-primary transition-colors"
+      >
+        {{ link.label }}
+      </a>
+      <span *ngIf="!last" class="w-1 h-1 rounded-full bg-surface-300 dark:bg-surface-600"></span>
+    </ng-container>
+  </div>
+</footer>
