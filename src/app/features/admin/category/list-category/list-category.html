@@ -12,31 +12,38 @@
                 [routerLink]="['/admin/form-categoria']" />
         </div>
 
-        <app-filtro-categorias></app-filtro-categorias>
+        <app-filter-category></app-filter-category>
 
         <!-- TABLA -->
         <div class="card">
             <p-table [value]="categorias" [tableStyle]="{ 'min-width': '30rem' }">
-                <ng-template #header>
+                <ng-template pTemplate="header">
                     <tr>
                         <th>Categoria</th>
+                        <th>Productos</th>
+                        <th>Acciones</th>
+                    </tr>
+                </ng-template>
 
-                            <p-tag [value]="categoria.Productos" severity="info" />
+                <ng-template pTemplate="body" let-categoria>
+                    <tr>
+                        <td>{{ categoria.name || categoria.nombre || '-' }}</td>
+                        <td>
+                            <p-tag [value]="categoria.productos ? categoria.productos.length : 0" severity="info"></p-tag>
                         </td>
                         <td>
-                           
                             <div class="flex flex-row">
                                 <p-button icon="pi pi-pencil" [rounded]="true" [text]="true" [raised]="true"
-                                    severity="secondary" class="mr-4" />
-                                <p-button icon="pi pi-trash" [rounded]="true" severity="danger" />
+                                    severity="secondary" class="mr-4"></p-button>
+                                <p-button icon="pi pi-trash" [rounded]="true" severity="danger"></p-button>
                             </div>
                         </td>
                     </tr>
                 </ng-template>
-                
-                  <ng-template #footer>
+
+                <ng-template pTemplate="footer">
                     <tr>
-                        <td colspan="6">En total son {{ categorias ? categorias.length : 0 }} categorias.</td>
+                        <td colspan="3">En total son {{ categorias ? categorias.length : 0 }} categorias.</td>
                     </tr>
                 </ng-template>
             </p-table>

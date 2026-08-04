@@ -1,5 +1,7 @@
 import { Routes } from '@angular/router';
 import {GestionProductosComponent} from './product/gestion_productos';
+import {FormBrandComponent} from './brand/from-brand';
+import {FormCategoryComponent} from './category/form-category/form-category';
 
 export const ADMIN_ROUTES: Routes = [
   { path: '', redirectTo: 'panel-control', pathMatch: 'full' },
@@ -17,14 +19,14 @@ export const ADMIN_ROUTES: Routes = [
   {
     path: 'brand',
     loadComponent: () =>
-      import('./brand/...').then((m) => m.YourBrandComponent),
+      import('./brand/from-brand').then((m) => m.FormBrandComponent),
   },
 
   // Category
   {
     path: 'category',
     loadComponent: () =>
-      import('./category/...').then((m) => m.YourCategoryComponent),
+      import('./category/form-category/form-category').then((m) => m.FormCategoryComponent),
   },
 
   // Product

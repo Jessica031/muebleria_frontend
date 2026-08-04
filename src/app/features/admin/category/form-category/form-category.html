@@ -1,3 +1,5 @@
+<div class="flex justify-between items-center mb-6">
+    <div>
 <h1 class="text-3xl font-bold text-slate-900">Crear nueva categoria</h1>
 <p class="text-slate-600">Agrega nuevas categorias de productos al inventario</p>
 </div>
@@ -6,7 +8,7 @@
     <p-button label="Cancelar" [raised]="true" severity="secondary" [routerLink]="['/admin/lista-productos']" />
     <p-button label="Guardar Categoria" [raised]="true" severity="primary" icon="pi pi-save" />
 </div>
-</div>
+
 
 <div class="grid lg:grid-cols-3 sm:grid-cols-1 gap-4">
     <section class="col-span-2 bg-surface-100 p-6 rounded-xl border border-surface-300 shadow-sm">
@@ -36,9 +38,9 @@
                     <div>
                         <label class="block text-sm font-medium text-gray-600 mb-1">Categoria Padre</label>
                         <p-select [options]="" optionLabel="name" placeholder="Selecciona un categoria"
-                            class="w-full" appendTo="body" />
+                            class="w-full" appendTo="body"></p-select>
                     </div>
                 </div>
             </section>
         </div>
-    </div>
+   
