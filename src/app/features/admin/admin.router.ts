@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import {GestionProductosComponent} from './product/gestion_productos';
 
 export const ADMIN_ROUTES: Routes = [
   { path: '', redirectTo: 'panel-control', pathMatch: 'full' },
@@ -13,19 +14,23 @@ export const ADMIN_ROUTES: Routes = [
   },
 
   // Brand
- 
+  {
+    path: 'brand',
+    loadComponent: () =>
+      import('./brand/...').then((m) => m.YourBrandComponent),
+  },
 
   // Category
-  
-
+  {
+    path: 'category',
+    loadComponent: () =>
+      import('./category/...').then((m) => m.YourCategoryComponent),
+  },
 
   // Product
   {
-    path: 'product',
-    loadComponent: () =>
-      import('./product/gestion_productos').then(
-        (m) => m.GestionProductosComponent
-      ),
+    path: 'product', component: GestionProductosComponent, title: 'Productos'
+    
   },
 
   // User
