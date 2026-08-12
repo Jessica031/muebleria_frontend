@@ -12,10 +12,10 @@
                 [routerLink]="['/admin/form-categoria']" />
         </div>
 
-        <app-filter-category></app-filter-category>
+        <app-filter-category class="block"></app-filter-category>
 
         <!-- TABLA -->
-        <div class="card">
+        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
             <p-table [value]="categorias" [tableStyle]="{ 'min-width': '30rem' }">
                 <ng-template pTemplate="header">
                     <tr>

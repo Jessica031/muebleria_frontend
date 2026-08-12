@@ -35,6 +35,15 @@ export const ADMIN_ROUTES: Routes = [
     
   },
 
+    // Parent Categories
+  {
+    path: 'parent-categories',
+    loadChildren: () =>
+      import('./category-parent/category-parent.routers').then(
+        (m) => m.PARENT_CATEGORY_ROUTES
+      ),
+  },
+
   // User
 
 ];

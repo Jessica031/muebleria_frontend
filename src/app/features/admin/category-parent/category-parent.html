@@ -1,0 +1,56 @@
+<div class="p-6 md:p-10 max-w-[1440px] mx-auto w-full">
+  <!-- Page Header -->
+  <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+    <div>
+      <h2 class="text-2xl font-bold text-surface-900 dark:text-surface-0">Grandes Categorías</h2>
+      <p class="text-sm text-surface-500 mt-1 max-w-2xl">
+        Administrá las categorías arquitectónicas de alto nivel del catálogo. Definen la estructura
+        principal de navegación.
+      </p>
+    </div>
+
+    <a
+      routerLink="/admin/category-parent/new"
+      class="inline-flex items-center gap-2 bg-primary hover:opacity-90 text-white text-sm font-bold
+             px-4 py-2 rounded-lg transition-opacity whitespace-nowrap"
+    >
+      <i class="fa-solid fa-plus text-xs"></i>
+      Nueva categoría padre
+    </a>
+  </div>
+
+  <!-- Grid de tarjetas -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div
+      *ngFor="let parent of parentCategories"
+      class="bg-surface-0 dark:bg-surface-900 border border-surface-200 dark:border-surface-700
+             rounded-xl overflow-hidden hover:shadow-md transition-shadow flex flex-col"
+    >
+      <!-- Imagen -->
+      <div class="relative h-40">
+        <img [src]="parent.image" [alt]="parent.name" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
+        <h3 class="absolute bottom-3 left-4 text-lg font-bold text-white">{{ parent.name }}</h3>
+      </div>
+
+      <!-- Contenido -->
+      <div class="p-5 flex flex-col flex-1">
+        <p class="text-sm text-surface-500 flex-1">{{ parent.description }}</p>
+
+        <div class="flex items-center justify-between mt-4 pt-4 border-t border-surface-200 dark:border-surface-700">
+          <span class="inline-flex items-center gap-2 text-xs font-bold text-surface-500">
+            <i class="fa-solid fa-list-ul"></i>
+            {{ parent.subcategoryCount }} Subcategorías
+          </span>
+
+          <a
+            [routerLink]="['/admin/category-parent', parent.id, 'edit']"
+            class="text-surface-400 hover:text-primary transition-colors"
+          >
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
