@@ -5,6 +5,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-form-category-parent',
+  standalone: true,
   imports: [CommonModule, ReactiveFormsModule, RouterLink],
   templateUrl: './form-category-parent.html',
 })
@@ -27,7 +28,7 @@ export class FormParentCategoryComponent implements OnInit {
     this.isEditMode = !!this.parentCategoryId;
 
     if (this.isEditMode) {
-      // TODO: this.parentCategoryService.getById(this.parentCategoryId).subscribe(cat => this.form = cat);
+      // editar con lógica para cargar la categoría padre existente
     }
   }
 
@@ -44,7 +45,6 @@ export class FormParentCategoryComponent implements OnInit {
       return;
     }
 
-    // TODO: this.parentCategoryService.save(this.form) según isEditMode (create vs update)
-    this.router.navigate(['/admin/category-parent']);
+    this.router.navigate(['/admin/dashboard/category-parent']);
   }
 }

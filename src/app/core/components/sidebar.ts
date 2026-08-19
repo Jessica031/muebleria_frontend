@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule, RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterModule, RouterLink, RouterLinkActive } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { RippleModule } from 'primeng/ripple';
 
@@ -17,6 +17,9 @@ interface NavItem {
   templateUrl: './sidebar.html'
 })
 export class SidebarComponent {
+
+    private router = inject(Router);
+
   logoUrl =
     'https://lh3.googleusercontent.com/aida/AP1WRLvAICwuD1q3r_fGPeOpI4ifu__TySsb1KYG8khg28LL-WzE_sKpKwsXoQnfqY-69RHsfiXG4wouEV4K7rXVrQiZJXxv-pcWvI4MG6npJg-8xshn1lV8l38NQGVQe7F44mYP6n45mawHxRKLBdBjFN2W8DUl4frfRMe3mpOR1pE07In5P2Nf6CLmFZkYTCHNvopLH7_YxYh1SurBnkUp7VgacYq9QVkTy9x0mQM4Z1aKDlHEhpzuEw2xRzWr';
 
@@ -25,16 +28,15 @@ export class SidebarComponent {
     { icon: 'fa-solid fa-box-open', label: 'Products', route: '/admin/dashboard/product' },
     { icon: 'fa-solid fa-copyright', label: 'Brands', route: '/admin/dashboard/brand' },
     { icon: 'fa-solid fa-tags', label: 'Categories', route: '/admin/dashboard/category' },
-    { icon: 'fa-solid fa-folder-tree', label: 'Parent Categories', route: '/admin/category-parent' }
+    { icon: 'fa-solid fa-folder-tree', label: 'Parent Categories', route: '/admin/dashboard/category-parent' }
   ];
 
   bottomNavItems: NavItem[] = [
-    { icon: 'fa-solid fa-gear', label: 'Settings', route: '/settings' }
+    { icon: 'fa-solid fa-gear', label: 'Configuracion', route: '/admin/dashboard/settings' }
   ];
 
   onNewProduct(): void {
-    // Emití un evento o navegá según lo necesites
-    console.log('New product clicked');
+    this.router.navigate(['/admin/dashboard/product/new']);
   }
 
   onLogout(): void {

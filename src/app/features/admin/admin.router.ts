@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import {GestionProductosComponent} from './product/gestion_productos';
+import {GestionProductosComponent} from './product/gestion-productos';
 import {FormCategoryComponent} from './category/form-category/form-category';
 
 export const ADMIN_ROUTES: Routes = [
@@ -9,7 +9,7 @@ export const ADMIN_ROUTES: Routes = [
   {
     path: 'panel-control',
     loadComponent: () =>
-      import('./modules/panel_control_admin').then(
+      import('./modules/panel-control-admin').then(
         (m) => m.PanelControlAdminComponent
       ),
   },
@@ -22,10 +22,27 @@ export const ADMIN_ROUTES: Routes = [
   },
 
   // Category
+  { path: 'category', redirectTo: 'category/list', pathMatch: 'full' },
   {
-    path: 'category',
+    path: 'category/list',
     loadComponent: () =>
-      import('./category/form-category/form-category').then((m) => m.FormCategoryComponent),
+      import('./category/list-category/list-category').then(
+        (m) => m.ListCategoryComponent
+      ),
+  },
+  {
+    path: 'category/new',
+    loadComponent: () =>
+      import('./category/form-category/form-category').then(
+        (m) => m.FormCategoryComponent
+      ),
+  },
+  {
+    path: 'category/:id/edit',
+    loadComponent: () =>
+      import('./category/form-category/form-category').then(
+        (m) => m.FormCategoryComponent
+      ),
   },
 
   // Product
@@ -33,14 +50,47 @@ export const ADMIN_ROUTES: Routes = [
     path: 'product', component: GestionProductosComponent, title: 'Productos'
     
   },
+    {
+    path: 'product/new',
+    loadComponent: () =>
+      import('./product/form-product/form-product').then((m) => m.FormProductComponent),
+  },
 
-    // Parent Categories
+  { path: 'product/:id/edit', 
+    loadComponent: () =>
+      import('./product/form-product/form-product').then((m) => m.FormProductComponent), 
+  },
+
+    
+  // Parent Categories
   {
     path: 'category-parent',
-    loadChildren: () =>
+    loadComponent: () =>
       import('./category-parent/category-parent').then(
-        (m) => m.PARENT_CATEGORY_ROUTES
+        (m) => m.ParentCategoryComponent
       ),
+  },
+  {
+    path: 'category-parent/new',
+    loadComponent: () =>
+      import('./category-parent/form-category-parent/form-category-parent').then(
+        (m) => m.FormParentCategoryComponent
+      ),
+  },
+  {
+    path: 'category-parent/:id/edit',
+    loadComponent: () =>
+      import('./category-parent/form-category-parent/form-category-parent').then(
+        (m) => m.FormParentCategoryComponent
+      ),
+  },
+ 
+
+    // Settings
+  {
+    path: 'settings',
+    loadComponent: () =>
+      import('./setting/setting').then((m) => m.SettingsComponent),
   },
 
   // User

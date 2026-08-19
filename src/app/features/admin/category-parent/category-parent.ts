@@ -25,7 +25,7 @@ export class ParentCategoryComponent {
       description:
         'Sofás, sillones, mesas de centro y muebles de entretenimiento diseñados para espacios de reunión.',
       subcategoryCount: 12,
-      image: 'assets/parent-categories/living-room.jpg',
+      image: '/parent-categories/living-room.png',
     },
     {
       id: '2',
@@ -33,7 +33,7 @@ export class ParentCategoryComponent {
       description:
         'Mesas de comedor, sillas, aparadores y banquetas para experiencias gastronómicas formales y casuales.',
       subcategoryCount: 8,
-      image: 'assets/parent-categories/dining.jpg',
+      image: '/parent-categories/dining.png',
     },
     {
       id: '3',
@@ -41,14 +41,14 @@ export class ParentCategoryComponent {
       description:
         'Camas, colchones, mesas de noche, cómodas y roperos para el santuario personal.',
       subcategoryCount: 15,
-      image: 'assets/parent-categories/bedroom.jpg',
+      image: '/parent-categories/bedroom.png',
     },
     {
       id: '4',
       name: 'Home Office',
       description: 'Escritorios, sillas ergonómicas y estanterías pensadas para el trabajo desde casa.',
       subcategoryCount: 6,
-      image: 'assets/parent-categories/home-office.jpg',
+      image: '/parent-categories/home-office.png',
     },
   ];
 }

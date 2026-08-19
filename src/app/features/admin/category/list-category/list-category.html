@@ -9,7 +9,7 @@
             </div>
         
             <p-button label="Añadir Categoria" [raised]="true" severity="primary" icon="pi pi-plus"
-                [routerLink]="['/admin/form-categoria']" />
+                [routerLink]="['/admin/dashboard/category/new']" />
         </div>
 
         <app-filter-category class="block"></app-filter-category>
@@ -33,9 +33,9 @@
                         </td>
                         <td>
                             <div class="flex flex-row">
-                                <p-button icon="pi pi-pencil" [rounded]="true" [text]="true" [raised]="true"
+                                <p-button icon="fa-solid fa-pen-to-square" [rounded]="true" [text]="true" [raised]="true"
                                     severity="secondary" class="mr-4"></p-button>
-                                <p-button icon="pi pi-trash" [rounded]="true" severity="danger"></p-button>
+                                <p-button icon="fa-solid fa-trash" [rounded]="true" severity="danger"></p-button>
                             </div>
                         </td>
                     </tr>
