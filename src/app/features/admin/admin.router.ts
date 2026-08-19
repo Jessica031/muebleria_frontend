@@ -1,6 +1,5 @@
 import { Routes } from '@angular/router';
 import {GestionProductosComponent} from './product/gestion_productos';
-import {FormBrandComponent} from './brand/from-brand';
 import {FormCategoryComponent} from './category/form-category/form-category';
 
 export const ADMIN_ROUTES: Routes = [
@@ -19,7 +18,7 @@ export const ADMIN_ROUTES: Routes = [
   {
     path: 'brand',
     loadComponent: () =>
-      import('./brand/from-brand').then((m) => m.FormBrandComponent),
+      import('./brand/from-brand').then((m) => m.FormMarca),
   },
 
   // Category
@@ -37,9 +36,9 @@ export const ADMIN_ROUTES: Routes = [
 
     // Parent Categories
   {
-    path: 'parent-categories',
+    path: 'category-parent',
     loadChildren: () =>
-      import('./category-parent/category-parent.routers').then(
+      import('./category-parent/category-parent').then(
         (m) => m.PARENT_CATEGORY_ROUTES
       ),
   },
