@@ -1,10 +1,12 @@
-<div class="flex justify-between items-center mb-6">
-  <div>
+<div class="p-6 max-w-7xl mx-auto space-y-6">
+
+  <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-slate-200">
+    <div>
     <h1 class="text-3xl font-bold text-slate-900">Crear nueva Marca</h1>
-    <p class="text-slate-600">Agrega nuevas marcas de productos al inventario</p>
+    <p class="text-slate-600 text-sm mt-1">Agrega nuevas marcas de productos al inventario</p>
   </div>
 
-  <div class="flex gap-3">
+  <div class="flex items-center gap-3">
     <p-button
       label="Cancelar"
       [raised]="true"
@@ -15,30 +17,32 @@
       label="Editar"
       [raised]="true"
       severity="info"
-      icon="pi pi-pencil"
+      icon="fa-regular fa-pen-to-square"
     />
     <p-button
       label="Guardar Marca"
       [raised]="true"
       severity="primary"
-      icon="pi pi-save"
+      icon="fa-regular fa-save"
     />
   </div>
 </div>
+
 <form [formGroup]="formMarca">
-<div class="grid lg:grid-cols-3 sm:grid-cols-1 gap-4">
-  <section class="col-span-2 bg-surface-100 p-6 rounded-xl border border-surface-300 shadow-sm">
+  <section class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
     <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
-      <span class="pi pi-info-circle text-blue-600"></span>
+      <span class="fa-solid fa-circle-info text-surface-800"></span>
       Información General
     </h3>
 
-    <div class="space-y-5">
+    <div class="space-y-6">
       <div>
         <label class="block text-sm font-medium text-slate-700 mb-1.5">
           Nombre de la marca
         </label>
-        <input  formControlName="nombre"
+        <input  
+        pInputText
+        formControlName="nombre"
           type="text"  
           placeholder="Ingrese el nombre de la marca"
           class="w-full px-3 py-2.5 text-sm rounded-lg border border-surface-300 bg-white
@@ -49,10 +53,12 @@
       </div>
 
       <div>
-        <label formControlName="descripcion" class="block text-sm font-medium text-slate-700 mb-1.5">
+        <label class="block text-sm font-medium text-slate-700 mb-2">
           Descripción
         </label>
         <textarea
+          pTextarea
+          formControlName="descripcion"
           placeholder="Ingrese la descripción de la marca"
           rows="4"
           class="w-full px-3 py-2.5 text-sm rounded-lg border border-surface-300 bg-white
@@ -63,6 +69,10 @@
       </div>
     </div>
   </section>
-</div>
+  
 </form>
-<pre>{{formMarca.value | json}}</pre>
+
+ <div class="mt-6 p-4 bg-surface-100 rounded-lg text-xs">
+        <pre>{{ formMarca.value | json }}</pre>
+        <pre>Formulario es Valido: {{ formMarca.valid | json }}</pre>
+    </div>

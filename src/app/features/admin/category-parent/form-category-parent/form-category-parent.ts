@@ -18,8 +18,8 @@ export class FormParentCategoryComponent implements OnInit {
   parentCategoryId: string | null = null;
 
   form = this.formBuilder.group({
-    name: ['', [Validators.required, Validators.maxLength(100)]],
-    description: ['', [Validators.required, Validators.maxLength(500)]],
+    name: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(100)]],
+    description: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(500)]],
     imageFile: this.formBuilder.control<File | null>(null),
   });
 
