@@ -6,6 +6,7 @@ import { SelectModule } from 'primeng/select';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { InputText } from "primeng/inputtext";
 import { Textarea } from "primeng/textarea";
+import { CategoryService } from '../category.service';
 
 
 @Component({
@@ -20,6 +21,8 @@ export class FormCategoryComponent {
     private route = inject(ActivatedRoute);
     private router = inject(Router);
 
+    private categoriaService = inject(CategoryService);
+    
     isEditMode: boolean = false;
     categoryId: string | null = null;
 
@@ -28,35 +31,49 @@ export class FormCategoryComponent {
 
     formCategoryComponent = this.fb.group({
         nombre: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(50)]],
-        description: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(150)]],
-        categoriaPadre: ['', Validators.required],
+        // description: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(150)]],
+        //categoriaPadre: ['', Validators.required],
         imageFile: [null as File | null],
     });
 
-    categoriaPadreOptions = [
-        { label: 'Living Room', value: '1' },
-        { label: 'Comedor', value: '2' },
-        { label: 'Dormitorio', value: '3' },
-        { label: 'Home Office', value: '4' },
-    ];
+    guardarCategoria(){
+        if(!this.formCategoryComponent.invalid){
+        const categoria: any = this.formCategoryComponent.value;
 
 
-    ngOnInit(): void {
-        this.categoryId = this.route.snapshot.paramMap.get('id');
-        this.isEditMode = !!this.categoryId;
-
-        if (this.isEditMode) {
-        }
-
+        this.categoriaService.guardarCategorias(categoria).subscribe(
+            (data)=>{
+                alert(data.message);
+                this.formCategoryComponent.reset();
+            }
+        )
+    }
     }
 
+    // categoriaPadreOptions = [
+    //     { label: 'Living Room', value: '1' },
+    //     { label: 'Comedor', value: '2' },
+    //     { label: 'Dormitorio', value: '3' },
+    //     { label: 'Home Office', value: '4' },
+    // ];
 
-    onSave(): void {
-        if (this.formCategoryComponent.invalid) {
-            this.formCategoryComponent.markAllAsTouched();
-            return;
+
+    //  ngOnInit(): void {
+    //     this.categoryId = this.route.snapshot.paramMap.get('id');
+    //     this.isEditMode = !!this.categoryId;
+
+    //      if (this.isEditMode) {
+    //      }
+
+    //  }
+
+     ngOnInit() {
+        if(this.categoriaService.categoria_editar() != null){
+            this.formCategoryComponent.patchValue({
+                nombre: this.categoriaService.categoria_editar()?.nombre
+            })
         }
+     }
 
-        this.router.navigate(['/admin/category/list']);
-    }
 }
+
