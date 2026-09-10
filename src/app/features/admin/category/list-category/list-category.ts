@@ -50,6 +50,6 @@ export class ListCategoryComponent {
 
     editarCategoria(categoria: Categoria) {
         this.categoriasService.setCategoriaEditar(categoria);
-        this.router.navigate(['/admin/category/form', categoria.id]);
+        this.router.navigate(['/admin/category/form-category', categoria.id]);
     }
 }
