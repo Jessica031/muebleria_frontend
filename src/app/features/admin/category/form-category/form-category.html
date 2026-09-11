@@ -33,15 +33,7 @@
                     <small class="text-xs text-red-600">Nombre requerido para la categoría</small>
                     }
                 </div>
-             <div>
-                <label class="block text-sm font-medium text-slate-700 mb-1">Descripción</label>
-                <textarea pTextarea class="form-textarea w-full" placeholder="Ingrese la descripción de la categoría"
-                    formControlName="description"
-                    [invalid]="formCategoryComponent.get('description')?.invalid && formCategoryComponent.get('description')?.touched"></textarea>
-                @if(formCategoryComponent.get('description')?.invalid && formCategoryComponent.get('description')?.touched){
-                <small class="text-xs text-red-600">La descripción es obligatoria</small>
-                }
-            </div> 
+
             </div>
         </section>
 

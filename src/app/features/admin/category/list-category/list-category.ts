@@ -31,11 +31,7 @@ export class ListCategoryComponent {
     ngOnInit() {
         this.obtenerCategorias();
     }
-
-    ngOnDestroy() {
-        this.eliminarCategoria();
-    }
-
+    
     obtenerCategorias() {
         this.categoriasService.obtenerCategorias().subscribe({
             next: (data) => {
