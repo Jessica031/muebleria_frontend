@@ -7,14 +7,9 @@ import { SelectModule } from 'primeng/select';
 import { ButtonModule } from 'primeng/button';
 import { TagModule } from 'primeng/tag';
 
-interface Producto {
-  id: number;
-  name: string;
-  category: string;
-  price: number;
-  stock: number;
-  image: string;
-}
+import { Producto} from '../../../core/models/product.model';
+
+
 
 @Component({
   selector: 'app-gestion-productos',
@@ -31,6 +26,7 @@ interface Producto {
   ],
   templateUrl: './gestion-productos.html',
 })
+
 export class GestionProductosComponent {
   private router = inject(Router);
 

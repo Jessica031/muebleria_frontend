@@ -35,8 +35,10 @@
                         <td>
                             <div class="flex flex-row">
                                 <p-button icon="fa-solid fa-pen-to-square" [rounded]="true" [text]="true"
-                                    [raised]="true" severity="secondary" class="mr-4" (onClick)="editarCategoria(categoria)"></p-button>
-                                <p-button icon="fa-solid fa-trash" [rounded]="true" severity="danger"></p-button>
+                                    [raised]="true" severity="secondary" class="mr-4" 
+                                    (onClick)="editarCategoria(categoria)"/>
+                                <p-button icon="fa-solid fa-trash" [rounded]="true" severity="danger"
+                                (onClick)="eliminarCategoria(categoria)"/>
                             </div>
                         </td>
                     </tr>
@@ -44,7 +46,7 @@
 
                 <ng-template pTemplate="footer">
                     <tr>
-                        <td colspan="3">En total son {{ categorias().length }} categorias.</td>
+                        <td colspan="3">En total son {{ categorias().length || 0 }} categorias.</td>
                     </tr>
                 </ng-template>
             </p-table>

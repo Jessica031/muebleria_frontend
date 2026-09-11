@@ -10,13 +10,7 @@ import { TagModule } from 'primeng/tag';
 
 import { CategoryService } from '../category.service';
 
-export interface Categoria {
-    id?: number;
-    name?: string;
-    nombre?: string;
-    productos?: any[];
-    subcategorias?: any[];
-}
+import { Categoria } from '../../../../core/models/category.model';
 
 @Component({
     selector: 'app-list-category',
@@ -25,6 +19,7 @@ export interface Categoria {
         FilterCategoryComponent, TableModule, PaginatorModule, FormsModule, TagModule],
     templateUrl: './list-category.html'
 })
+
 export class ListCategoryComponent {
 
     private categoriasService = inject(CategoryService);
@@ -35,6 +30,10 @@ export class ListCategoryComponent {
 
     ngOnInit() {
         this.obtenerCategorias();
+    }
+
+    ngOnDestroy() {
+        this.eliminarCategoria();
     }
 
     obtenerCategorias() {
@@ -52,4 +51,14 @@ export class ListCategoryComponent {
         this.categoriasService.setCategoriaEditar(categoria);
         this.router.navigate(['/admin/category/form-category', categoria.id]);
     }
+
+    eliminarCategoria(categoria: Categoria) {
+        if (confirm(`¿Está seguro de eliminar la categoría "${categoria.nombre}"?`)) {
+            // Aquí puedes llamar a un método del servicio para eliminar la categoría
+             this.categoriasService.eliminarCategoria(categoria.id).subscribe(() => {
+            this.obtenerCategorias(); // Actualiza la lista después de eliminar
+             });
+            console.log(`Categoría eliminada: ${categoria.nombre}`);
+        }
+}
 }

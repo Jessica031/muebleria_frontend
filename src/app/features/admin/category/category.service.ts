@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient} from '@angular/common/http';
 import { signal } from '@angular/core';
-import { Categoria } from './list-category/list-category';
+import { Categoria} from '../../../core/models/category.model';
 
 @Injectable({
   providedIn: 'root',
@@ -26,4 +26,8 @@ export class CategoryService {
     return this.httpClient.post<any>(this.apiUrl, categoria);
 
   }
+
+  eliminarCategoria(id: number | undefined) {
+    return this.httpClient.delete<any>(`${this.apiUrl}/${id}`)
+}
 }
