@@ -1,66 +1,51 @@
-
-import { RouterModule, RouterLink, Router } from '@angular/router';
-import { Component, inject, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, inject, signal, OnInit } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
+import { SkeletonModule } from 'primeng/skeleton';
 import { TableModule } from 'primeng/table';
-import { PaginatorModule } from 'primeng/paginator';
-import { FormsModule } from '@angular/forms';
 import { TagModule } from 'primeng/tag';
-
 import { BrandService } from '../brand.service';
-
-export interface Marca {
-    id?: number;
-    name?: string;
-    nombre?: string;
-    descripcion?: string;
-    productos?: any[];
-}
+import { Brand } from '../../../../core/models/brand.model';
 
 @Component({
-    selector: 'app-list-brand',
-    standalone: true,
-    imports: [CommonModule, RouterModule, RouterLink, ButtonModule,
-        // FilterBrandComponent, 
-        TableModule, PaginatorModule, FormsModule, TagModule],
-    templateUrl: './list-brand.html'
+  selector: 'app-list-brand',
+  imports: [ButtonModule, TableModule, SkeletonModule, TagModule, RouterLink], 
+  templateUrl: './list-brand.html',
+  styles: ``,
 })
-export class ListBrandComponent {
+export class ListBrand implements OnInit {
+  private brandService = inject(BrandService);
+  private router = inject(Router);
 
-    private marcasService = inject(BrandService);
-    private router = inject(Router);
+  protected brands = signal<Brand[]>([]);
 
-    protected marcas = signal<Marca[]>([]);
+  ngOnInit() {
+    this.obtenerBrands();
+  }
+  
+  obtenerBrands() {
+    this.brandService.obtenerBrands().subscribe(
+      (data) => {
+        this.brands.set(data);
+      }
+    )
+  }
 
-    ngOnInit() {
-        this.obtenerMarcas();
+  editarBrand(brand: Brand){
+    this.brandService.setBrandEditar(brand);
+    this.router.navigate(['/admin/dashboard/form-brand']);
+  }
+
+  nuevaBrand(){
+    this.brandService.limpiarBrandEditar();
+    this.router.navigate(['/admin/dashboard/form-brand']);
+  }
+
+  eliminarBrand(id: number) {
+    if(confirm('¿Estás seguro de que deseas eliminar esta marca?')) {
+      this.brandService.eliminarBrand(id).subscribe(() => {
+        this.obtenerBrands(); 
+      });
     }
-
-    obtenerMarcas() {
-        this.marcasService.obtenerMarcas().subscribe({
-            next: (data) => {
-                this.marcas.set(data);
-            },
-            error: (err) => {
-                console.error('Error al obtener marcas:', err);
-            }
-        });
-    }
-
-    editarMarca(marca: Marca) {
-        this.marcasService.setMarcaEditar(marca);
-        this.router.navigate(['/admin/dashboard/brand', marca.id, 'edit']);
-    }
-
-    eliminarMarca(marca: Marca) {
-        if (!marca.id || !confirm(`¿Eliminar la marca "${marca.name || marca.nombre || '-'}"?`)) {
-            return;
-        }
-
-        this.marcasService.eliminarMarca(marca.id).subscribe({
-            next: () => this.obtenerMarcas(),
-            error: (err) => console.error('Error al eliminar marca:', err),
-        });
-    }
+  }
 }

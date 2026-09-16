@@ -16,24 +16,14 @@ export const ADMIN_ROUTES: Routes = [
 
   // Brand
   {
-    path: 'brand',
-    redirectTo: 'brand/list',
-    pathMatch: 'full',
+    path: 'list-brand', 
+    loadComponent: () =>
+      import('./brand/list-brand/list-brand').then((m) => m.ListBrand), 
   },
   {
-    path: 'brand/list',
+    path: 'form-brand', 
     loadComponent: () =>
-      import('./brand/list-brand/list-brand').then((m) => m.ListBrandComponent),
-  },
-  {
-    path: 'brand/new',
-    loadComponent: () =>
-      import('./brand/form-brand/from-brand').then((m) => m.FormMarca),
-  },
-  {
-    path: 'brand/:id/edit',
-    loadComponent: () =>
-      import('./brand/form-brand/from-brand').then((m) => m.FormMarca),
+      import('./brand/form-brand/form-brand').then((m) => m.FormBrand), 
   },
 
   // Category

@@ -1,4 +1,3 @@
-
 <div class="flex-1 overflow-y-auto p-4 md:p-8 scroll-smooth">
     <div class="max-w-7xl mx-auto flex flex-col gap-4">
 
@@ -7,43 +6,40 @@
                 <h1 class="text-3xl font-bold">Marcas</h1>
                 <p class="text-gray-600">Administra la organización de tus productos por marcas</p>
             </div>
-
-            <p-button label="Añadir Marca" [raised]="true" severity="primary" icon="fa-solid fa-plus text-xs"
-                [routerLink]="['/admin/dashboard/brand/new']" />
+            <p-button label="Añadir Marca" [raised]="true" severity="primary" icon="pi pi-plus"
+                (onClick)="nuevaBrand()" />
         </div>
 
-        <!-- TABLA -->
-        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-            <p-table [value]="(marcas())" [tableStyle]="{ 'min-width': '30rem' }">
-                <ng-template pTemplate="header">
+
+        <div class="card">
+            
+            <p-table [value]="brands()" 
+            [paginator]="true" [rows]="5" [tableStyle]="{ 'min-width': '30rem' }">
+                <ng-template #header>
                     <tr>
                         <th>Marca</th>
-                        <th>Productos</th>
                         <th>Acciones</th>
                     </tr>
                 </ng-template>
-
-                <ng-template pTemplate="body" let-marca>
+                <ng-template #body let-brand>
                     <tr>
-                        <td>{{ marca.name || marca.nombre || '-' }}</td>
-                        <td>
-                            <p-tag [value]="marca.productos ? marca.productos.length : 0"
-                                severity="info"></p-tag>
+                        <td class="font-semibold">
+                            {{ brand.nombre }}
                         </td>
+                        
                         <td>
                             <div class="flex flex-row">
-                                <p-button icon="fa-solid fa-pen-to-square" [rounded]="true" [text]="true"
-                                    [raised]="true" severity="secondary" class="mr-4" (onClick)="editarMarca(marca)"></p-button>
-                                <p-button icon="fa-solid fa-trash" [rounded]="true" severity="danger"
-                                    (onClick)="eliminarMarca(marca)"></p-button>
+                                <p-button icon="pi pi-pencil" [rounded]="true" [text]="true" [raised]="true"
+                                    severity="secondary" class="mr-4" (onClick)="editarBrand(brand)" />
+                                
+                                <p-button icon="pi pi-trash" [rounded]="true" severity="danger" (onClick)="eliminarBrand(brand.id!)" />
                             </div>
                         </td>
                     </tr>
                 </ng-template>
-
-                <ng-template pTemplate="footer">
+                <ng-template #footer>
                     <tr>
-                        <td colspan="3">En total son {{ marcas().length }} marcas.</td>
+                        <td colspan="6">En total son {{ brands() ? brands().length : 0 }} marcas.</td>
                     </tr>
                 </ng-template>
             </p-table>

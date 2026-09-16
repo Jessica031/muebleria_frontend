@@ -1,9 +1,6 @@
-// brand.service.ts
-import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { signal } from '@angular/core';
-import { Marca } from './list-brand/list-brand';
-import { map } from 'rxjs';
+import { inject, Injectable, signal } from '@angular/core';
+import { Brand } from '../../../core/models/brand.model';
 
 @Injectable({
   providedIn: 'root',
@@ -11,36 +8,34 @@ import { map } from 'rxjs';
 export class BrandService {
   private httpClient = inject(HttpClient);
 
-  private apiUrl = 'http://127.0.0.1:8000/api/marcas';
+  private apiURL = 'http://127.0.0.1:8000/api/marcas';
 
-  private _marca_editar = signal<Marca | null>(null);
-  marca_editar = this._marca_editar.asReadonly();
+  private _brand_editar = signal<Brand | null>(null);
+  brand_editar = this._brand_editar.asReadonly();
 
-  setMarcaEditar(marca: Marca) {
-    this._marca_editar.set(marca);
+  setBrandEditar(brand: Brand){
+    this._brand_editar.set(brand);
   }
 
-  obtenerMarcas() {
-    return this.httpClient.get<Marca[] | { data: Marca[] }>(this.apiUrl).pipe(
-      map((response) => Array.isArray(response) ? response : response.data)
-    );
+  limpiarBrandEditar(){
+    this._brand_editar.set(null);
   }
 
-  obtenerMarca(id: number) {
-    return this.httpClient.get<Marca | { data: Marca }>(`${this.apiUrl}/${id}`).pipe(
-      map((response) => 'data' in response ? response.data : response)
-    );
+  obtenerBrands() {
+    return this.httpClient.get<any>(this.apiURL);
   }
 
-  guardarMarca(marca: Partial<Marca>) {
-    return this.httpClient.post<{ message?: string }>(this.apiUrl, marca);
+  guardarBrand(brand: Brand){
+    return this.httpClient.post<any>(this.apiURL, brand);
   }
 
-  actualizarMarca(id: number, marca: Partial<Marca>) {
-    return this.httpClient.put<{ message?: string }>(`${this.apiUrl}/${id}`, marca);
+actualizarBrand(id: number, brand: Brand) {
+    return this.httpClient.put<any>(`${this.apiURL}/${id}`, brand);
   }
 
-  eliminarMarca(id: number) {
-    return this.httpClient.delete<{ message?: string }>(`${this.apiUrl}/${id}`);
+  eliminarBrand(id: number) {
+    return this.httpClient.delete<any>(`${this.apiURL}/${id}`);
   }
+
 }
+
