@@ -31,9 +31,7 @@ export class FormCategoryComponent {
 
     formCategoryComponent = this.fb.group({
         nombre: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(50)]],
-        description: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(150)]],
         //categoriaPadre: ['', Validators.required],
-        imageFile: [null as File | null],
     });
 
     guardarCategoria(){
