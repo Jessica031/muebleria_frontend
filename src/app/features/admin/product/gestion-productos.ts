@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule, CurrencyPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
@@ -7,9 +7,8 @@ import { SelectModule } from 'primeng/select';
 import { ButtonModule } from 'primeng/button';
 import { TagModule } from 'primeng/tag';
 
-import { Producto} from '../../../core/models/product.model';
-
-
+import { Product } from '../../../core/models/product.model';
+import { ProductService } from './product.service'; 
 
 @Component({
   selector: 'app-gestion-productos',
@@ -26,57 +25,48 @@ import { Producto} from '../../../core/models/product.model';
   ],
   templateUrl: './gestion-productos.html',
 })
-
-export class GestionProductosComponent {
+export class GestionProductosComponent implements OnInit {
+onFilterChange() {
+throw new Error('Method not implemented.');
+}
+  private productService = inject(ProductService);
   private router = inject(Router);
+
+  protected products = signal<Product[]>([]);
 
   categoryOptions = [
     { label: 'Living Room', value: 'Living Room' },
-    { label: 'Dormitorio', value: 'Bedroom' },
-    { label: 'Comedor', value: 'Dining' },
-    { label: 'Almacenamiento', value: 'Storage' },
+    { label: 'Dormitorio', value: 'Bedroom' }
   ];
-
   statusOptions = [
     { label: 'Activo', value: 'active' },
-    { label: 'Borrador', value: 'draft' },
-    { label: 'Sin stock', value: 'out_of_stock' },
+    { label: 'Inactivo', value: 'inactive' }
   ];
+  filters = { category: '', status: '' };
 
-  filters = {
-    category: '',
-    status: '',
-  };
-
-  // TODO: reemplazar por datos reales desde un ProductService
-  products: Producto[] = [
-    { id: 1, name: 'Ropero minimalista blanco', category: 'Storage', price: 129.99, stock: 45, image: 'assets/products/shoe-cabinet.jpg' },
-    { id: 2, name: 'Cómoda moderna de madera oscura', category: 'Bedroom', price: 349.0, stock: 12, image: 'assets/products/dresser.jpg' },
-    { id: 3, name: 'Par de sillas de comedor tapizadas', category: 'Dining', price: 189.5, stock: 28, image: 'assets/products/dining-chair.jpg' },
-    { id: 4, name: 'Mesa lateral de roble', category: 'Living Room', price: 85.0, stock: 0, image: 'assets/products/side-table.jpg' },
-  ];
-
-  get filteredProducts(): Producto[] {
-    return this.products.filter((p) => {
-      const matchesCategory = !this.filters.category || p.category === this.filters.category;
-      const matchesStatus =
-        !this.filters.status ||
-        (this.filters.status === 'active' && p.stock > 0) ||
-        (this.filters.status === 'out_of_stock' && p.stock === 0);
-      return matchesCategory && matchesStatus;
-    });
+  ngOnInit() {
+    this.obtenerProducts();
   }
 
-  onFilterChange(): void {
-    // TODO: si los datos vienen paginados desde el backend, disparar acá la nueva query
+  obtenerProducts() {
+    this.productService.obtenerProducts().subscribe(
+      (data) => {
+        this.products.set(data);
+      }
+    )
   }
 
-  onEdit(product: Producto): void {
-    this.router.navigate(['/admin/product', product.id, 'edit']);
+  onEdit(product: Product): void {
+    this.productService.setProductEditar(product);
+    
+    this.router.navigate(['/admin/product/new']);
   }
 
-  onDelete(product: Producto): void {
-    // TODO: confirmar y llamar al ProductService.delete(product.id)
-    console.log('Eliminar producto', product);
+  onDelete(product: Product): void {
+    if(confirm('¿Estás seguro de que deseas eliminar este producto?')) {
+      this.productService.eliminarProduct(product.id!).subscribe(() => {
+        this.obtenerProducts(); 
+      });
+    }
   }
 }
