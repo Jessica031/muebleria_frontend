@@ -1,6 +1,5 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient} from '@angular/common/http';
-import { signal } from '@angular/core';
 import { Categoria} from '../../../core/models/category.model';
 
 @Injectable({
@@ -14,7 +13,7 @@ export class CategoryService {
   private _categoria_editar = signal<Categoria | null>(null);
   categoria_editar = this._categoria_editar.asReadonly();
 
-  setCategoriaEditar(categoria: Categoria){
+  setCategoriaEditar(categoria: Categoria | null) {
     this._categoria_editar.set(categoria);
   }
 
@@ -22,12 +21,22 @@ export class CategoryService {
     return this.httpClient.get<any>(this.apiUrl);
   }
   
-  guardarCategorias(categoria: any){
+  obtenerCategoriasParaParents() {
+    return this.httpClient.get<any>(`${this.apiUrl}/madres`)
+  }
+
+  guardarCategorias(categoria: Categoria) {
     return this.httpClient.post<any>(this.apiUrl, categoria);
 
   }
 
-  eliminarCategoria(id: number | undefined) {
-    return this.httpClient.delete<any>(`${this.apiUrl}/${id}`)
+  actualizarCategoria(categoria: Categoria, id_categoria: number){
+    return this.httpClient.put<any>(`${this.apiUrl}/${id_categoria}`, categoria);
+  }
+
+
+  eliminarCategoria(id_categoria: number){
+    return this.httpClient.delete<any>(`${this.apiUrl}/${id_categoria}`);
+  }
 }
-}
+

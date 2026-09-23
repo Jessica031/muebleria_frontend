@@ -26,7 +26,7 @@ export class SidebarComponent {
   mainNavItems: NavItem[] = [
     { icon: 'fa-solid fa-gauge-high', label: 'Panel de Control', route: '/admin/dashboard/panel-control' },
     { icon: 'fa-solid fa-box-open', label: 'Products', route: '/admin/dashboard/product' },
-    { icon: 'fa-solid fa-copyright', label: 'Brands', route: '/admin/dashboard/list-brand' },
+    { icon: 'fa-solid fa-copyright', label: 'Brands', route: '/admin/dashboard/brand' },
     { icon: 'fa-solid fa-tags', label: 'Categories', route: '/admin/dashboard/category' },
     { icon: 'fa-solid fa-folder-tree', label: 'Parent Categories', route: '/admin/dashboard/category-parent' }
   ];
