@@ -17,7 +17,7 @@
       <!-- Nombre -->
       <div class="flex flex-col gap-2">
         <label for="nombre" class="font-medium text-surface-900 dark:text-surface-0">Nombre *</label>
-        <input pInputText id="nombre" formControlName="nombre" placeholder="Ej: Zapatillas Deportivas X" class="w-full" />
+        <input pInputText id="nombre" formControlName="nombre" placeholder="Ej: Sofa cama" class="w-full" />
         @if(formProduct.get('nombre')?.invalid && formProduct.get('nombre')?.touched) {
           <small class="text-red-500">El nombre es obligatorio y debe ser menor a 150 caracteres.</small>
         }
