@@ -1,15 +1,17 @@
 import { RouterModule, Router } from '@angular/router';
 import { Component, inject, OnInit } from '@angular/core';
-import { CommonModule, JsonPipe } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { ButtonModule } from 'primeng/button';
 import { SelectModule } from 'primeng/select';
 import { InputNumberModule } from 'primeng/inputnumber';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { InputText } from 'primeng/inputtext';
 import { Textarea } from 'primeng/textarea';
 
-import { ProductService } from '../product.service'; 
-import { Product } from '../../../../core/models/product.model';
+import { ProductService } from '../producto.service'; 
+import { Producto } from '../../../../core/models/producto.model';
+import { Categoria } from '../../../../core/models/category.model';
+import { Brand } from '../../../../core/models/brand.model';
 
 @Component({
   selector: 'app-form-product',
@@ -21,21 +23,21 @@ import { Product } from '../../../../core/models/product.model';
     SelectModule,
     InputNumberModule,
     ReactiveFormsModule,
-    JsonPipe,
     InputText,
     Textarea,
   ],
-  templateUrl: './form-product.html',
+  templateUrl: './form-producto.html',
 })
 export class FormProductComponent implements OnInit {
-  private fb = inject(FormBuilder);
+  private fb = inject(NonNullableFormBuilder);
   private router = inject(Router);
-  private productService = inject(ProductService); // Inyectamos el servicio real
+  private productService = inject(ProductService);
 
   isEditMode = false;
   previewUrl: string | null = null;
   showDebug = true;
 
+  // 1. Inicialización directa del formulario
   formProduct = this.fb.group({
     nombre: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(100)]],
     descripcion: ['', [Validators.minLength(10)]], 
@@ -44,36 +46,40 @@ export class FormProductComponent implements OnInit {
     estado: ['Activo', Validators.required], 
     precio: [null as number | null, [Validators.required, Validators.min(0.01)]],
     stock: [0, [Validators.required, Validators.min(0)]],
+    url_imagen: [''],
   });
 
-  categoriaOptions = [
-    { label: 'Living Room', value: 1 },
-    { label: 'Comedor', value: 2 },
-  ];
-
-  marcaOptions = [
-    { label: 'Maderas del Sur', value: 1 },
-    { label: 'Nórdico Home', value: 2 },
-  ];
+  // 2. Opciones para los selects
+  categoriasOptions: Categoria[] = [];
+  marcasOptions: Brand[] = [];
 
   estadoOptions = [
     { label: 'Activo', value: 'Activo' },
     { label: 'Inactivo', value: 'Inactivo' },
   ];
 
+  // 3. UN SOLO ngOnInit que se encarga de revisar si estamos editando
   ngOnInit(): void {
+    this.productService.obtenerCategorias().subscribe((categorias) => {
+      this.categoriasOptions = categorias;
+    });
+    this.productService.obtenerMarcas().subscribe((marcas) => {
+      this.marcasOptions = marcas;
+    });
+
     const productAEditar = this.productService.product_editar();
     
     if (productAEditar != null) {
       this.isEditMode = true;
       this.formProduct.patchValue({
         nombre: productAEditar.nombre,
-        descripcion: productAEditar.descripcion,
+        descripcion: productAEditar.descripcion ?? '',
         categoria_id: productAEditar.categoria_id,
         marca_id: productAEditar.marca_id,
         estado: productAEditar.estado,
         precio: productAEditar.precio,
-        stock: productAEditar.stock
+        stock: productAEditar.stock,
+        url_imagen: productAEditar.url_imagen ?? '',
       });
       this.previewUrl = productAEditar.url_imagen || null;
     }
@@ -95,18 +101,24 @@ export class FormProductComponent implements OnInit {
       return;
     }
 
-    const productData: any = this.formProduct.value;
+    const productData = this.formProduct.getRawValue() as Producto;
     const productAEditar = this.productService.product_editar();
 
     if (this.isEditMode && productAEditar?.id) {
-      this.productService.actualizarProduct(productAEditar.id, productData).subscribe((data) => {
+      this.productService.actualizarProduct(productAEditar.id, productData).subscribe({
+        next: (data) => {
           alert('Producto actualizado');
           this.router.navigate(['/admin/dashboard/product']);
+        },
+        error: (err) => console.error('Error al actualizar:', err)
       });
     } else {
-      this.productService.guardarProduct(productData).subscribe((data) => {
+      this.productService.guardarProduct(productData).subscribe({
+        next: (data) => {
           alert('Producto creado');
           this.router.navigate(['/admin/dashboard/product']);
+        },
+        error: (err) => console.error('Error al crear:', err)
       });
     }
   }

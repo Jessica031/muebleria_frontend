@@ -7,8 +7,8 @@ import { SelectModule } from 'primeng/select';
 import { ButtonModule } from 'primeng/button';
 import { TagModule } from 'primeng/tag';
 
-import { Product } from '../../../core/models/product.model';
-import { ProductService } from './product.service'; 
+import { Producto } from '../../../../core/models/producto.model';
+import { ProductService } from '../producto.service'; 
 
 @Component({
   selector: 'app-gestion-productos',
@@ -23,16 +23,16 @@ import { ProductService } from './product.service';
     ButtonModule,
     TagModule,
   ],
-  templateUrl: './gestion-productos.html',
+  templateUrl: './lista-productos.html',
 })
 export class GestionProductosComponent implements OnInit {
-onFilterChange() {
-throw new Error('Method not implemented.');
-}
+  onFilterChange(): void {
+  }
+
   private productService = inject(ProductService);
   private router = inject(Router);
 
-  protected products = signal<Product[]>([]);
+  protected products = signal<Producto[]>([]);
 
   categoryOptions = [
     { label: 'Living Room', value: 'Living Room' },
@@ -56,13 +56,13 @@ throw new Error('Method not implemented.');
     )
   }
 
-  onEdit(product: Product): void {
+  onEdit(product: Producto): void {
     this.productService.setProductEditar(product);
     
-    this.router.navigate(['/admin/product/new']);
+    this.router.navigate(['/admin/dashboard/product', product.id, 'edit']);
   }
 
-  onDelete(product: Product): void {
+  onDelete(product: Producto): void {
     if(confirm('¿Estás seguro de que deseas eliminar este producto?')) {
       this.productService.eliminarProduct(product.id!).subscribe(() => {
         this.obtenerProducts(); 

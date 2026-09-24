@@ -1,6 +1,4 @@
 import { Routes } from '@angular/router';
-import {GestionProductosComponent} from './product/gestion-productos';
-import {FormCategoryComponent} from './category/form-category/form-category';
 
 export const ADMIN_ROUTES: Routes = [
   { path: '', redirectTo: 'panel-control', pathMatch: 'full' },
@@ -52,18 +50,26 @@ export const ADMIN_ROUTES: Routes = [
 
   // Product
   {
-    path: 'product', component: GestionProductosComponent, title: 'Productos'
-    
+    path: 'product',
+    loadComponent: () =>
+      import('./productos/lista-productos/lista-productos').then(
+        (m) => m.GestionProductosComponent
+      ),
   },
-    {
+  {
     path: 'product/new',
     loadComponent: () =>
-      import('./product/form-product/form-product').then((m) => m.FormProductComponent),
+      import('./productos/form-producto/form-producto').then(
+        (m) => m.FormProductComponent
+      ),
   },
 
-  { path: 'product/:id/edit', 
+  {
+    path: 'product/:id/edit',
     loadComponent: () =>
-      import('./product/form-product/form-product').then((m) => m.FormProductComponent), 
+      import('./productos/form-producto/form-producto').then(
+        (m) => m.FormProductComponent
+      ),
   },
 
     

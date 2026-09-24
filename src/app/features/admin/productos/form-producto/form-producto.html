@@ -1,0 +1,78 @@
+<div class="p-6 md:p-10 max-w-[800px] mx-auto w-full">
+  <div class="mb-8 flex items-center justify-between">
+    <div>
+      <h2 class="text-2xl font-bold text-surface-900 dark:text-surface-0">
+        {{ isEditMode ? 'Editar Producto' : 'Añadir Producto' }}
+      </h2>
+      <p class="text-sm text-surface-500 mt-1">
+        Completa los datos del producto. Los campos con * son obligatorios.
+      </p>
+    </div>
+    <p-button label="Volver" icon="pi pi-arrow-left" [text]="true" severity="secondary" [routerLink]="['/admin/dashboard/product']"></p-button>
+  </div>
+
+  <div class="bg-surface-0 dark:bg-surface-900 border border-surface-200 dark:border-surface-700 rounded-xl p-6 md:p-8">
+    <form [formGroup]="formProduct" (ngSubmit)="onSave()" class="flex flex-col gap-6">
+      
+      <!-- Nombre -->
+      <div class="flex flex-col gap-2">
+        <label for="nombre" class="font-medium text-surface-900 dark:text-surface-0">Nombre *</label>
+        <input pInputText id="nombre" formControlName="nombre" placeholder="Ej: Zapatillas Deportivas X" class="w-full" />
+        @if(formProduct.get('nombre')?.invalid && formProduct.get('nombre')?.touched) {
+          <small class="text-red-500">El nombre es obligatorio y debe ser menor a 150 caracteres.</small>
+        }
+      </div>
+
+      <!-- Descripción -->
+      <div class="flex flex-col gap-2">
+        <label for="descripcion" class="font-medium text-surface-900 dark:text-surface-0">Descripción</label>
+        <textarea pTextarea id="descripcion" formControlName="descripcion" rows="3" placeholder="Detalles del producto..." class="w-full"></textarea>
+      </div>
+
+      <!-- Fila: Precio y Stock -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="flex flex-col gap-2">
+          <label for="precio" class="font-medium text-surface-900 dark:text-surface-0">Precio *</label>
+          <p-inputNumber id="precio" formControlName="precio" mode="currency" currency="ARS" locale="es-AR" class="w-full"></p-inputNumber>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label for="stock" class="font-medium text-surface-900 dark:text-surface-0">Stock Inicial *</label>
+          <p-inputNumber id="stock" formControlName="stock" [useGrouping]="false" [min]="0" class="w-full"></p-inputNumber>
+        </div>
+      </div>
+
+      <!-- Fila: Categoría y Marca -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="flex flex-col gap-2">
+          <label for="categoria_id" class="font-medium text-surface-900 dark:text-surface-0">Categoría *</label>
+          <p-select id="categoria_id" formControlName="categoria_id" [options]="categoriasOptions" optionLabel="nombre" optionValue="id" placeholder="Selecciona una categoría" class="w-full" appendTo="body"></p-select>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label for="marca_id" class="font-medium text-surface-900 dark:text-surface-0">Marca *</label>
+          <p-select id="marca_id" formControlName="marca_id" [options]="marcasOptions" optionLabel="nombre" optionValue="id" placeholder="Selecciona una marca" class="w-full" appendTo="body"></p-select>
+        </div>
+      </div>
+
+      <!-- Fila: Estado y URL Imagen -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="flex flex-col gap-2">
+          <label for="estado" class="font-medium text-surface-900 dark:text-surface-0">Estado *</label>
+          <p-select id="estado" formControlName="estado" [options]="estadoOptions" optionLabel="label" optionValue="value" class="w-full" appendTo="body"></p-select>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label for="url_imagen" class="font-medium text-surface-900 dark:text-surface-0">URL de Imagen</label>
+          <input pInputText id="url_imagen" formControlName="url_imagen" placeholder="https://ejemplo.com/imagen.jpg" class="w-full" />
+        </div>
+      </div>
+
+      <!-- Botón de Guardar -->
+      <div class="flex justify-end mt-4">
+        <p-button [label]="isEditMode ? 'Actualizar Producto' : 'Guardar Producto'" type="submit" [disabled]="formProduct.invalid" severity="primary" icon="pi pi-check"></p-button>
+      </div>
+
+    </form>
+  </div>
+</div>

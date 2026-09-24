@@ -65,8 +65,23 @@
           </td>
           <td class="font-medium text-surface-900 dark:text-surface-0">{{ product.nombre }}</td>
           
-          <td class="text-surface-500">ID Categoría: {{ product.categoria_id }}</td>
-          
+          <td class="text-surface-500">
+  <!-- Si el producto tiene categoría y esa categoría tiene un padre/madre -->
+  @if(product.categoria?.padre) {
+    <span class="text-surface-400 text-xs">{{ product.categoria.padre.nombre }} / </span>
+    <span class="font-medium text-surface-900 dark:text-surface-0">{{ product.categoria.nombre }}</span>
+  } 
+  <!-- Si el producto tiene categoría pero NO tiene padre (es categoría principal) -->
+  @else if(product.categoria) {
+    <span class="font-medium text-surface-900 dark:text-surface-0">{{ product.categoria.nombre }}</span>
+  } 
+  <!-- Failsafe por si el producto llega sin categoría -->
+  @else {
+    <span class="text-gray-400 italic">Sin categoría</span>
+  }
+  
+</td>
+
           <td class="text-surface-900 dark:text-surface-0">{{ product.precio | currency }}</td>
           <td>
             <p-tag
