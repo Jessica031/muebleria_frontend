@@ -11,8 +11,8 @@
                 (onClick)="nuevaCategoria()" />
         </div>
 
-        <app-filter-category class="block"></app-filter-category>
-
+        <app-filter-category (onFiltrar)="filtrarCategorias($event)" class="block"></app-filter-category>
+        
         <!-- TABLA -->
         <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
             <p-table [value]="(categorias())" [paginator]="true" [rows]="5" [tableStyle]="{ 'min-width': '30rem' }">

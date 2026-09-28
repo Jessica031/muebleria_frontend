@@ -1,50 +1,70 @@
-import { Component, OnInit, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { RouterLink, Router } from '@angular/router';
+import { Component, inject, OnInit } from '@angular/core';
+import { ButtonModule } from 'primeng/button';
+import { InputTextModule } from 'primeng/inputtext';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { JsonPipe } from '@angular/common';
+import { CategoryService } from '../../category/category.service';
+import { Categoria } from '../../../../core/models/category.model';
+import { MessageService } from 'primeng/api';
 
 @Component({
-  selector: 'app-form-category-parent',
-  standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink],
-  templateUrl: './form-category-parent.html',
+    selector: 'app-form-category-parent',
+    standalone: true,
+    imports: [ButtonModule, InputTextModule, RouterLink, ReactiveFormsModule, JsonPipe],
+    templateUrl: './form-category-parent.html'
 })
 export class FormParentCategoryComponent implements OnInit {
-  private readonly formBuilder = inject(FormBuilder);
-  private readonly route = inject(ActivatedRoute);
-  private readonly router = inject(Router);
+    private fb = inject(FormBuilder);
+    protected categoriaService = inject(CategoryService);
+    private router = inject(Router);
+    private toastService = inject(MessageService);
 
-  isEditMode = false;
-  parentCategoryId: string | null = null;
+    showDebug: boolean = true;
 
-  form = this.formBuilder.group({
-    name: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(100)]],
-    description: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(500)]],
-    imageFile: this.formBuilder.control<File | null>(null),
-  });
+    // nombre del campo padre
+    formCategoryComponent = this.fb.group({
+        nombre: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(50)]],
+    });
 
-  ngOnInit(): void {
-    this.parentCategoryId = this.route.snapshot.paramMap.get('id');
-    this.isEditMode = !!this.parentCategoryId;
-
-    if (this.isEditMode) {
-      // editar con lógica para cargar la categoría padre existente
-    }
-  }
-
-  onImageSelected(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    if (input.files?.length) {
-      this.form.controls.imageFile.setValue(input.files[0]);
-    }
-  }
-
-  onSave(): void {
-    if (this.form.invalid) {
-      this.form.markAllAsTouched();
-      return;
+    ngOnInit() {
+        if (this.categoriaService.categoria_editar() != null) {
+            this.formCategoryComponent.patchValue({
+                nombre: this.categoriaService.categoria_editar()?.nombre
+            });
+        } else {
+            this.formCategoryComponent.reset();
+        }
     }
 
-    this.router.navigate(['/admin/dashboard/category-parent']);
-  }
+    guardarCategoria() {
+        if (!this.formCategoryComponent.invalid) {
+            let categoria: Categoria = {
+                nombre: this.formCategoryComponent.value.nombre!,
+                categoria_madre_id: null // Forzamos null para garantizar que se cree como categoría padre
+            };
+
+            if (this.categoriaService.categoria_editar() == null) {
+                this.categoriaService.guardarCategorias(categoria).subscribe(
+                    (data) => {
+                        this.toastService.add({ severity: 'success', summary: data.message });
+                        this.finalizarGuardado();
+                    }
+                );
+            } else {
+                this.categoriaService.actualizarCategoria(categoria, this.categoriaService.categoria_editar()?.id!).subscribe(
+                    (data) => {
+                        this.toastService.add({ severity: 'success', summary: data.message });
+                        this.finalizarGuardado();
+                    }
+                );
+            }
+        }
+    }
+
+    finalizarGuardado() {
+        this.formCategoryComponent.reset();
+        this.categoriaService.setCategoriaEditar(null);
+        this.router.navigate(['/admin/dashboard/category-parent']);
+    }
 }

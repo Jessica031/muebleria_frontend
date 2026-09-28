@@ -1,14 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink, Routes } from '@angular/router';
+import { RouterLink, Router, Routes } from '@angular/router';
+import { CategoryService } from '../category/category.service';
+import { Categoria } from '../../../core/models/category.model';
+import { ConfirmationService, MessageService } from 'primeng/api';
+import { ToastModule } from 'primeng/toast';
 
-interface ParentCategory {
-  id: string;
-  name: string;
-  description: string;
-  subcategoryCount: number;
-  image: string;
-}
+
+type ParentCategory = Categoria;
 
 @Component({
   selector: 'app-category-parent',
@@ -18,39 +17,53 @@ interface ParentCategory {
 })
 
 export class ParentCategoryComponent {
-  parentCategories: ParentCategory[] = [
-    {
-      id: '1',
-      name: 'Living Room',
-      description:
-        'Sofás, sillones, mesas de centro y muebles de entretenimiento diseñados para espacios de reunión.',
-      subcategoryCount: 12,
-      image: '/parent-categories/living-room.png',
-    },
-    {
-      id: '2',
-      name: 'Comedor',
-      description:
-        'Mesas de comedor, sillas, aparadores y banquetas para experiencias gastronómicas formales y casuales.',
-      subcategoryCount: 8,
-      image: '/parent-categories/dining.png',
-    },
-    {
-      id: '3',
-      name: 'Dormitorio',
-      description:
-        'Camas, colchones, mesas de noche, cómodas y roperos para el santuario personal.',
-      subcategoryCount: 15,
-      image: '/parent-categories/bedroom.png',
-    },
-    {
-      id: '4',
-      name: 'Home Office',
-      description: 'Escritorios, sillas ergonómicas y estanterías pensadas para el trabajo desde casa.',
-      subcategoryCount: 6,
-      image: '/parent-categories/home-office.png',
-    },
-  ];
+ private categoryService = inject(CategoryService);
+ private router = inject(Router);
+
+ private confirmationService = inject(ConfirmationService);
+    private toastService = inject(MessageService);
+
+ protected parentCategories = signal<ParentCategory[]>([]);
+
+  ngOnInit() {
+    this.cargarCategoriasMadres();
+  }
+
+  cargarCategoriasMadres() {
+    this.categoryService.obtenerCategoriasParaParents().subscribe({
+      next: (data: Categoria[]) => {
+        this.parentCategories.set(data);
+            },
+            error: (err) => {
+              console.error ('Error al cargar categorias madres', err);
+            }
+    });
+  }
+
+  editarCategoria(categoria: Categoria): void{
+    this.categoryService.setCategoriaEditar(categoria);
+    this.router.navigate(['/admin/dashboard/category-parent', categoria.id, 'edit'])
+  }
+
+  eliminarCategoria(categoria_id: number) {
+    this.confirmationService.confirm({
+      message: '¿Estás seguro de eliminar la categoria madre?',
+      header: 'Confirmación',
+      icon: 'pi pi-exclamation-triangle',
+      accept: () => {
+        this.categoryService.eliminarCategoria(categoria_id).subscribe(
+          (data) => {
+            this.toastService.add({
+              severity: 'success',
+              summary: 'Éxito',
+              detail: 'Categoría madre eliminada correctamente'
+            });
+            this.cargarCategoriasMadres(); // Recargar el listado
+          },
+        )
+      }
+    });
+  }
 }
 
 export const PARENT_CATEGORY_ROUTES: Routes = [

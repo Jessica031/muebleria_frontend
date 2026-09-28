@@ -1,11 +1,10 @@
 <div class="p-6 md:p-10 max-w-[1440px] mx-auto w-full">
-  <!-- Page Header -->
+  <!-- Encabezado de la página -->
   <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
     <div>
-      <h2 class="text-2xl font-bold text-surface-900 dark:text-surface-0">Grandes Categorías</h2>
+      <h2 class="text-2xl font-bold text-surface-900 dark:text-surface-0">Grandes Categorías (Madres)</h2>
       <p class="text-sm text-surface-500 mt-1 max-w-2xl">
-        Administrá las categorías arquitectónicas de alto nivel del catálogo. Definen la estructura
-        principal de navegación.
+        Administrá los sectores y ambientes principales del catálogo (Comedor, Dormitorio, Cocina, etc.).
       </p>
     </div>
 
@@ -15,42 +14,58 @@
              px-4 py-2 rounded-lg transition-opacity whitespace-nowrap"
     >
       <i class="fa-solid fa-plus text-xs"></i>
-      Añadir categoría padre
+      Añadir categoría madre
     </a>
   </div>
 
   <!-- Grid de tarjetas -->
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
     <div
-      *ngFor="let parent of parentCategories"
+      *ngFor="let parent of parentCategories()"
       class="bg-surface-0 dark:bg-surface-900 border border-surface-200 dark:border-surface-700
              rounded-xl overflow-hidden hover:shadow-md transition-shadow flex flex-col"
     >
-      <!-- Imagen -->
-      <div class="relative h-40">
-        <img [src]="parent.image" [alt]="parent.name" class="w-full h-full object-cover" />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
-        <h3 class="absolute bottom-3 left-4 text-lg font-bold text-white">{{ parent.name }}</h3>
+      <!-- Encabezado visual de la tarjeta -->
+      <div class="relative h-36 bg-gradient-to-r from-slate-900 to-slate-800 flex items-end p-5">
+        <h3 class="relative z-10 text-xl font-bold text-white">{{ parent.nombre }}</h3>
       </div>
 
-      <!-- Contenido -->
-      <div class="p-5 flex flex-col flex-1">
-        <p class="text-sm text-surface-500 flex-1">{{ parent.description }}</p>
+      <!-- Cuerpo de la tarjeta -->
+      <div class="p-5 flex flex-col flex-1 justify-between">
+        <p class="text-sm text-surface-500">
+          Categoría principal utilizada para agrupar productos por ambiente.
+        </p>
 
-        <div class="flex items-center justify-between mt-4 pt-4 border-t border-surface-200 dark:border-surface-700">
-          <span class="inline-flex items-center gap-2 text-xs font-bold text-surface-500">
-            <i class="fa-solid fa-list-ul"></i>
-            {{ parent.subcategoryCount }} Subcategorías
+        <div class="flex items-center justify-between mt-6 pt-4 border-t border-surface-200 dark:border-surface-700">
+          <span class="inline-flex items-center gap-2 text-xs font-bold text-slate-600">
+            <i class="fa-solid fa-layer-group text-primary"></i>
+            {{ parent.subcategorias_count || 0 }} Subcategorías
           </span>
 
-          <a
-            [routerLink]="['/admin/category-parent', parent.id, 'edit']"
-            class="text-surface-400 hover:text-primary transition-colors"
+          <button
+            type="button"
+            (click)="editarCategoria(parent)"
+            class="text-surface-400 hover:text-primary transition-colors cursor-pointer"
+            title="Editar categoría"
           >
-            <i class="fa-solid fa-arrow-right"></i>
-          </a>
+            <i class="fa-solid fa-pen-to-square"></i>
+          </button>
+
+          <button
+              type="button"
+              (click)="eliminarCategoria(parent.id!)"
+              class="text-surface-400 hover:text-red-500 transition-colors cursor-pointer"
+              title="Eliminar categoría madre"
+            >
+              <i class="fa-solid fa-trash"></i>
+            </button>
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- Mensaje si no hay resultados -->
+  <div *ngIf="parentCategories().length === 0" class="text-center py-12 bg-slate-50 rounded-xl border border-dashed border-slate-300">
+    <p class="text-slate-500 text-sm">No hay categorías principales registradas aún.</p>
   </div>
 </div>

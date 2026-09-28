@@ -1,7 +1,7 @@
 import { Router } from '@angular/router';
 import { Component, inject, signal } from '@angular/core';
-import { SkeletonModule } from 'primeng/skeleton';
 import { ButtonModule } from 'primeng/button';
+//import para filtro
 import { FilterCategoryComponent } from '../filter-category/filter-category';
 import { TableModule } from 'primeng/table';
 import { PaginatorModule } from 'primeng/paginator';
@@ -29,6 +29,9 @@ export class ListCategoryComponent {
     private confirmationService = inject(ConfirmationService);
     private toastService = inject(MessageService);
 
+    //p' llamar a todas las categorias en el filtro
+    private todasSubcategorias: Categoria[] = ([]);
+
     protected categorias = signal<Categoria[]>([]);
 
     ngOnInit() {
@@ -37,13 +40,33 @@ export class ListCategoryComponent {
 
     obtenerCategorias() {
         this.categoriasService.obtenerCategorias().subscribe(
-            (data) => {
-                this.categorias.set(data);
+            (data: Categoria[]) => {
+              // Filtra para mostrar solo las subcategorías (las que tienen categoría madre)
+                const subcategorias = data.filter(c => c.categoria_madre_id !== null);
+                
+                // Guardamos el respaldo y actualizamos la señal
+                this.todasSubcategorias = subcategorias;
+                this.categorias.set(subcategorias);
             }
         );
     }
 
-     editarCategoria(categoria: Categoria) {
+    // Método que recibe el término de búsqueda desde FilterCategoryComponent
+    filtrarCategorias(busqueda: string) {
+        const texto = busqueda.toLowerCase().trim();
+
+        if (!texto) {
+            this.categorias.set(this.todasSubcategorias);
+        } else {
+            const filtradas = this.todasSubcategorias.filter(c => 
+                c.nombre.toLowerCase().includes(texto) || 
+                (c.madre && c.madre.nombre.toLowerCase().includes(texto))
+            );
+            this.categorias.set(filtradas);
+        }
+    }
+
+   editarCategoria(categoria: Categoria) {
     this.categoriasService.setCategoriaEditar(categoria);
     this.router.navigate(['/admin/dashboard/category', categoria.id, 'edit']);
   }

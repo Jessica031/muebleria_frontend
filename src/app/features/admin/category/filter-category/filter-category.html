@@ -13,6 +13,8 @@
                     type="text"
                     autocomplete="off"
                     placeholder="Buscar categoría"
+                    [ngModel]="textoBusqueda()"
+                    (ngModelChange)="aplicarFiltro($event)"
                     class="w-full rounded-xl border-slate-200 bg-slate-50 px-3 py-2.5 text-slate-700 shadow-none transition focus:border-primary-500 focus:ring-2 focus:ring-primary-100"
                 />
             </p-icon-field>
@@ -24,7 +26,8 @@
                 [raised]="true"
                 severity="secondary"
                 icon="pi pi-filter-slash"
-                [disabled]="true"
+                [disabled]="!textoBusqueda()"
+                (onClick)="resetearFiltro()"
                 class="w-full sm:w-auto"
             />
         </div>
