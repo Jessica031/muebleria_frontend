@@ -6,6 +6,7 @@ import { TableModule } from 'primeng/table';
 import { SelectModule } from 'primeng/select';
 import { ButtonModule } from 'primeng/button';
 import { TagModule } from 'primeng/tag';
+import { FilterService } from 'primeng/api';
 
 import { Producto } from '../../../../core/models/producto.model';
 import { ProductService } from '../producto.service'; 
@@ -31,21 +32,38 @@ export class GestionProductosComponent implements OnInit {
 
   private productService = inject(ProductService);
   private router = inject(Router);
+  private filterService = inject(FilterService);
 
   protected products = signal<Producto[]>([]);
 
-  categoryOptions = [
+   /* categoryOptions = [
     { label: 'Living Room', value: 'Living Room' },
     { label: 'Dormitorio', value: 'Bedroom' }
-  ];
+  ]; 
   statusOptions = [
     { label: 'Activo', value: 'active' },
     { label: 'Inactivo', value: 'inactive' }
-  ];
+  ]; */
   filters = { category: '', status: '' };
+
+  matchModeOptions = [
+    { label: 'Contiene', value: 'contains' },
+    { label: 'Comienza con', value: 'startsWith' },
+    { label: 'Igual (Exacto)', value: 'custom-equals' }
+  ];
 
   ngOnInit() {
     this.obtenerProducts();
+
+    this.filterService.register('custom-equals', (value: any, filter: any): boolean => {
+      if (filter === undefined || filter === null || filter.trim() === '') {
+        return true;
+      }
+      if (value === undefined || value === null) {
+        return false;
+      }
+      return value.toString().toLowerCase() === filter.toString().toLowerCase();
+    });
   }
 
   obtenerProducts() {

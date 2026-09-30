@@ -14,12 +14,29 @@
         <div class="card">
             
             <p-table [value]="brands()" 
-            [paginator]="true" [rows]="5" [tableStyle]="{ 'min-width': '30rem' }">
+            [paginator]="true" [rows]="5" [tableStyle]="{ 'min-width': '30rem' }" 
+            [globalFilterFields]="['nombre']">
+                
                 <ng-template #header>
                     <tr>
                         <th>Marca</th>
                         <th>Acciones</th>
                     </tr>
+<tr>
+                        <th>
+                            <p-columnFilter 
+                                type="text" 
+                                field="nombre" 
+                                [matchModeOptions]="matchModeOptions" 
+                                [matchMode]="'contains'"
+                                placeholder="Buscar marca..."
+                                ariaLabel="Filtrar por marca">
+                            </p-columnFilter>
+                        </th>
+                        <th>
+
+                        </th>
+
                 </ng-template>
                 <ng-template #body let-brand>
                     <tr>
