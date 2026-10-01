@@ -64,7 +64,14 @@ export class FormParentCategoryComponent implements OnInit {
 
     finalizarGuardado() {
         this.formCategoryComponent.reset();
-        this.categoriaService.setCategoriaEditar(null);
+        this.categoriaService.setCategoriaEditar(null); // Limpia el estado del servicio
+        this.router.navigate(['/admin/dashboard/category-parent']);
+    }
+
+    cancelar() {
+        this.formCategoryComponent.reset();
+        //si estaba editando, limpiar el estado del servicio para que no quede la categoria en memoria
+        this.categoriaService.setCategoriaEditar(null); // Limpia el estado del servicio
         this.router.navigate(['/admin/dashboard/category-parent']);
     }
 }

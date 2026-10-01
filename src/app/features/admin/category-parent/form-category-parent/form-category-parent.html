@@ -2,15 +2,15 @@
 
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
         <div>
-            <h1 class="text-3xl font-bold text-slate-900">
+            <h1 class="text-3xl font-bold text-surface-900 dark:text-surface-0">
                 {{ categoriaService.categoria_editar() ? 'Editar Categoría Madre' : 'Crear nueva Categoría Madre' }}
             </h1>
-            <p class="text-slate-600">Agrega o edita categorías principales (sectores/ambientes) para tu catálogo</p>
+            <p class="text-md text-surface-500 mt-1 max-w-2xl">Agrega o edita categorías principales (sectores/ambientes) para tu catálogo</p>
         </div>
 
         <div class="flex gap-4">
             <p-button label="Cancelar" [raised]="true" severity="secondary"
-                [routerLink]="['/admin/dashboard/category-parent']" />
+                (onClick)="cancelar()" />
             <p-button label="Guardar Categoría Madre" [raised]="true" severity="primary" icon="fa-regular fa-save"
                 [disabled]="formCategoryComponent.invalid" (onClick)="guardarCategoria()" />
         </div>
