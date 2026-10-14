@@ -17,7 +17,7 @@ export class FilterCategoryComponent {
     //texto del input
     protected textoBusqueda = signal<string>('')
  
-    // Evento emisor hacia el componente padre (ListCategory)
+    // Evento emisor hacia el componente ListCategory p filtrar la lista de categorias
     onFiltrar = output<string>();
 
     aplicarFiltro(valor: string) {

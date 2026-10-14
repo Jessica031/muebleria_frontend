@@ -3,6 +3,7 @@ import { Component, inject, signal } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 //import para filtro
 import { FilterCategoryComponent } from '../filter-category/filter-category';
+
 import { TableModule } from 'primeng/table';
 import { PaginatorModule } from 'primeng/paginator';
 import { FormsModule } from '@angular/forms';
@@ -60,7 +61,7 @@ export class ListCategoryComponent {
         } else {
             const filtradas = this.todasSubcategorias.filter(c => 
                 c.nombre.toLowerCase().includes(texto) || 
-                (c.madre && c.madre.nombre.toLowerCase().includes(texto))
+                (c.madre?.nombre && c.madre.nombre.toLowerCase().includes(texto))
             );
             this.categorias.set(filtradas);
         }

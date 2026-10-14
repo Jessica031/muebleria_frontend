@@ -61,7 +61,7 @@ export class FormProductComponent implements OnInit {
   // 3. UN SOLO ngOnInit que se encarga de revisar si estamos editando
   ngOnInit(): void {
     this.productService.obtenerCategorias().subscribe((categorias) => {
-      this.categoriasOptions = categorias;
+      this.categoriasOptions = categorias.filter(c => c.categoria_madre_id !== null && c.categoria_madre_id !== undefined);
     });
     this.productService.obtenerMarcas().subscribe((marcas) => {
       this.marcasOptions = marcas;
