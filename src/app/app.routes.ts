@@ -1,8 +1,19 @@
 import { Routes } from '@angular/router';
 import { AdminLayoutComponent } from './core/admin-layouts/admin-layout';
+import { LoginComponent } from './features/auth/login/login';
+import { RegistroComponent } from './features/auth/registro/registro';
 
 export const routes: Routes = [
-    // ---- Rutas admin ----
+  // ---- Rutas auth ----
+  {
+    path: 'login',
+    component: LoginComponent
+  },
+  {
+    path: 'registro',
+    component: RegistroComponent
+  },
+  // ---- Rutas admin ----
   {
     path: 'admin',
     component: AdminLayoutComponent,
