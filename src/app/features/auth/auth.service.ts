@@ -1,7 +1,8 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { Auth } from '../../core/models/auth.model';
+import { tap } from 'rxjs';
+import { LoginResponse } from '../../core/models/auth.model';
+import { environment } from '../../../enviromments/enviromments';
 
 @Injectable({
   providedIn: 'root',
@@ -9,9 +10,20 @@ import { Auth } from '../../core/models/auth.model';
 export class AuthService {
   private httpClient = inject(HttpClient);
 
-  private apiUrl = 'http://127.0.0.1:8000/api/login';
+  private apiURL = `${environment.apiURL}`;
 
-  login(auth: Auth): Observable<any> {
-    return this.httpClient.post<any>(this.apiUrl, auth);
+  login(email: string, password: string) {
+    return this.httpClient.post<LoginResponse>(`${this.apiURL}login`, {
+      email,
+      password,
+    }).pipe(tap(response => {
+      localStorage.setItem('access_token', response.access_token);
+      localStorage.setItem('user_data', JSON.stringify(response.user));
+      localStorage.setItem('role', response.role);
+    }));
+  }
+
+  logout() {
+    return this.httpClient.post<any>(`${this.apiURL}logout`, {});
   }
 }
