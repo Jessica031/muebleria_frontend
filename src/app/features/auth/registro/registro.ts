@@ -70,7 +70,7 @@ this.authService.register(name!, apellido!, email!, password!).pipe(finalize(() 
   next: (response) => {
     this.toastService.add({ 
       severity: 'success', summary: 'response.message',
-    detail: 'Usuario registrado exitosamente', life: 5000 });
+    detail: `Usuario registrado exitosamente como ${response.role}`, life: 5000 });
 this.router.navigate(['/login']); // Redirigir al usuario a la página de inicio de sesión después del registro exitoso
 
   },
