@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { tap } from 'rxjs';
 import { LoginResponse } from '../../core/models/auth.model';
 import { environment } from '../../../enviromments/enviromments';
+import { RegisterResponse } from '../../core/models/auth.model';
 
 @Injectable({
   providedIn: 'root',
@@ -25,5 +26,14 @@ export class AuthService {
 
   logout() {
     return this.httpClient.post<any>(`${this.apiURL}logout`, {});
+  }
+
+  register(name: string, apellido: string, email: string, password: string) {
+    return this.httpClient.post<RegisterResponse>(`${this.apiURL}register`, {
+      name,
+      apellido,
+      email,
+      password,
+    })
   }
 }
