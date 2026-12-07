@@ -61,18 +61,18 @@ const MyPreset = definePreset(Aura, {
             },
             dark: {
                 surface: {
-                    0: '#09090b', // Negro profundo, fijo para ambos temas
-                    50: '#3c3025',
-                    100: '#604d3c',
-                    200: '#846a52',
-                    300: '#a88668',
-                    400: '#cca37f',
-                    500: '#F0C095',
-                    600: '#f4d3b5',
-                    700: '#f9e6d5',
-                    800: '#fbefe4',
-                    900: '#fef9f4',
-                    950: '#fefcfa'
+                    0: '#09090b',   // Fondo principal (negro muy oscuro)
+                    50: '#120f0d',  // Fondos de tarjetas/elementos secundarios
+                    100: '#1c1714', // Superficies levemente elevadas
+                    200: '#2a221d', // Bordes/separadores oscuros
+                    300: '#3c3025', // Bordes más visibles / inputs
+                    400: '#604d3c', // Textos secundarios oscuros
+                    500: '#846a52', // Textos e íconos neutros
+                    600: '#a88668',
+                    700: '#cca37f', // Texto secundario claro
+                    800: '#f4d3b5', // Texto principal suave
+                    900: '#fef9f4', // Texto principal brillante
+                    950: '#ffffff'  // Blanco puro para máximos contrastes
                 }
             }
         }

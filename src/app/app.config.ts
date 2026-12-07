@@ -18,9 +18,12 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withFetch()),
 
     providePrimeNG({
-            theme: {
-                preset: MyPreset
-            }
-        })
+      theme: {
+        preset: MyPreset,
+        options: {
+          darkModeSelector: '.my-app-dark'
+        }
+      }
+    })
   ]
 };

@@ -1,7 +1,7 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient} from '@angular/common/http';
 import { Categoria} from '../../../core/models/category.model';
-import { environment } from '../../../../enviromments/enviromments';
+import { environment } from '../../../../environments/environments';
 
 @Injectable({
   providedIn: 'root',
