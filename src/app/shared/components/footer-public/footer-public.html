@@ -1,0 +1,49 @@
+<footer class="mt-16 bg-[var(--p-primary-color)] text-[var(--p-primary-contrast-color)]">
+  <div class="max-w-7xl mx-auto px-4 py-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+
+    <div>
+      <h3 class="font-bold text-lg mb-3">Dream House Decor</h3>
+      <p class="text-sm opacity-80">Muebles y decoración para cada ambiente de tu casa.</p>
+    </div>
+
+    <div>
+      <h4 class="font-semibold mb-3">Categorías</h4>
+      <ul class="space-y-2 text-sm opacity-80">
+        @for (cat of madres(); track cat.id) {
+          <li>
+            <a [routerLink]="['/catalogo']" [queryParams]="{ categoria: cat.id }" class="hover:underline">
+              {{ cat.nombre }}
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="font-semibold mb-3">Mi cuenta</h4>
+      <ul class="space-y-2 text-sm opacity-80">
+        <li><a routerLink="/login" class="hover:underline">Ingresar</a></li>
+        <li><a routerLink="/registro" class="hover:underline">Crear cuenta</a></li>
+        <li><a routerLink="/carrito" class="hover:underline">Mi carrito</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="font-semibold mb-3">Contacto</h4>
+      <ul class="space-y-2 text-sm opacity-80">
+        <li><i class="pi pi-envelope mr-2"></i>contacto&#64;dreamhousedecor.com</li>
+        <li><i class="pi pi-phone mr-2"></i>+54 9 11 0000-0000</li>
+        <li class="flex gap-3 pt-2 text-lg">
+          <i class="pi pi-instagram"></i>
+          <i class="pi pi-facebook"></i>
+          <i class="pi pi-whatsapp"></i>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="border-t border-white/20 py-4 text-center text-xs opacity-70">
+    © {{ anio }} Dream House Decor. Todos los derechos reservados.
+  </div>
+</footer>

@@ -1,0 +1,74 @@
+<!-- SideNavBar -->
+<nav
+  class="hidden md:flex flex-col fixed left-0 top-0 bottom-0 z-50 h-full w-64
+         bg-surface-900 dark:bg-surface-950 shadow-xl"
+>
+
+  <!-- Brand / Logo -->
+  <div class="p-6">
+    <img
+      src="/logo.jpg"
+      alt="Dream House Decor Admin Avatar"
+      class="w-full h-auto object-contain mb-2"
+    />
+ <p class="text-sm text-surface-400">Admin Manager</p>
+  </div>
+
+  <!-- Product Button -->
+  <div class="px-4 pb-4">
+    <p-button
+      icon="fa-solid fa-plus text-xs"
+      label="Añadir Producto"
+      styleClass="w-full justify-content-center"
+      (onClick)="onNewProduct()"
+    ></p-button>
+  </div>
+
+  <!-- Main Nav -->
+  <ul class="flex-1 overflow-y-auto py-2">
+    <li *ngFor="let item of mainNavItems">
+      <a
+        pRipple
+        [routerLink]="item.route"
+        routerLinkActive="bg-primary text-primary-contrast"
+        [routerLinkActiveOptions]="{ exact: false }"
+        class="flex items-center gap-3 text-surface-300 hover:text-surface-0
+               rounded-xl px-4 py-3 mx-2 transition-all duration-200
+               hover:bg-surface-0/5"
+      >
+        <i class="{{ item.icon }} text-[18px]"></i>
+        <span class="text-sm font-semibold">{{ item.label }}</span>
+      </a>
+    </li>
+  </ul>
+
+  <!-- Bottom Nav -->
+  <div class="border-t border-surface-0/10 p-4">
+    <ul class="space-y-1">
+      <li *ngFor="let item of bottomNavItems">
+        <a
+          pRipple
+          [routerLink]="item.route"
+          routerLinkActive="bg-primary text-primary-contrast"
+          class="flex items-center gap-3 text-surface-300 hover:text-surface-0
+                 px-4 py-3 mx-2 hover:bg-surface-0/5 transition-all duration-200"
+        >
+          <i class="{{ item.icon }} text-[18px]"></i>
+          <span class="text-sm font-semibold">{{ item.label }}</span>
+        </a>
+      </li>
+      <li>
+        <a
+          pRipple
+          href="#"
+          (click)="onLogout(); $event.preventDefault()"
+          class="flex items-center gap-3 text-surface-300 hover:text-surface-0
+                 px-4 py-3 mx-2 hover:bg-surface-0/5 transition-all duration-200"
+        >
+          <i class="fa-solid fa-right-from-bracket text-[18px]"></i>
+          <span class="text-sm font-semibold">Cerrar Sesion</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
