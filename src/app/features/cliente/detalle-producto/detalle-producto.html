@@ -1,0 +1,89 @@
+@let e = estado();
+
+<p-toast position="bottom-right" />
+
+<section class="mx-auto max-w-6xl px-4 py-8">
+  <a routerLink="/catalogo" class="mb-6 inline-flex items-center gap-2 text-sm text-stone-600 hover:text-amber-800">
+    <i class="pi pi-arrow-left"></i> Volver al catálogo
+  </a>
+
+  @if (e.cargando) {
+    <div class="grid gap-8 md:grid-cols-2">
+      <p-skeleton height="24rem" borderRadius="0.75rem" />
+      <div class="flex flex-col gap-4">
+        <p-skeleton width="60%" height="2rem" />
+        <p-skeleton width="30%" height="2rem" />
+        <p-skeleton height="8rem" />
+        <p-skeleton width="12rem" height="3rem" />
+      </div>
+    </div>
+  } @else if (e.noEncontrado) {
+    <div class="flex flex-col items-center gap-4 rounded-xl border border-stone-200 bg-stone-50 p-10 text-center">
+      <i class="pi pi-search text-5xl text-stone-400"></i>
+      <p class="text-lg text-stone-700">El producto que buscás no existe o ya no está disponible.</p>
+      <p-button label="Ir al catálogo" routerLink="/catalogo" />
+    </div>
+  } @else if (producto(); as p) {
+    <div class="grid gap-8 md:grid-cols-2">
+      <!-- Imagen -->
+      <div class="relative aspect-square overflow-hidden rounded-xl bg-stone-100">
+        @if (p.url_imagen) {
+          <img
+            [src]="p.url_imagen"
+            [alt]="p.nombre"
+            class="h-full w-full object-cover"
+            [class.grayscale]="!disponible()"
+          />
+        } @else {
+          <div class="flex h-full w-full items-center justify-center text-stone-400">
+            <i class="pi pi-image text-6xl"></i>
+          </div>
+        }
+      </div>
+
+      <!-- Información -->
+      <div class="flex flex-col gap-4">
+        @if (p.categoria) {
+          <span class="text-sm uppercase tracking-wide text-stone-500">{{ p.categoria.nombre }}</span>
+        }
+
+        <h1 class="text-3xl font-semibold text-stone-800">{{ p.nombre }}</h1>
+
+        <p class="text-3xl font-bold text-stone-900">
+          {{ p.precio | currency: 'ARS' : 'symbol-narrow' : '1.0-0' }}
+        </p>
+
+        <!-- Indicador de disponibilidad -->
+        <div>
+          @if (!disponible()) {
+            <p-tag severity="danger" value="Agotado" icon="pi pi-times-circle" />
+          } @else if (p.stock <= stockBajo) {
+            <p-tag
+              severity="warn"
+              icon="pi pi-exclamation-circle"
+              [value]="p.stock === 1 ? '¡Última unidad!' : '¡Últimas ' + p.stock + ' unidades!'"
+            />
+          } @else {
+            <p-tag severity="success" value="En stock" icon="pi pi-check-circle" />
+          }
+        </div>
+
+        <div>
+          <h2 class="mb-2 font-semibold text-stone-800">Descripción</h2>
+          <p class="whitespace-pre-line leading-relaxed text-stone-600">
+            {{ p.descripcion || 'Este producto no tiene descripción.' }}
+          </p>
+        </div>
+
+        <p-button
+          [label]="disponible() ? 'Agregar al carrito' : 'Agotado'"
+          [icon]="disponible() ? 'pi pi-shopping-cart' : 'pi pi-ban'"
+          [disabled]="!disponible()"
+          size="large"
+          styleClass="w-full sm:w-auto"
+          (onClick)="agregarAlCarrito()"
+        />
+      </div>
+    </div>
+  }
+</section>
