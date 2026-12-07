@@ -1,0 +1,53 @@
+@let p = producto();
+
+<article
+  class="group flex h-full flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition-shadow hover:shadow-md"
+>
+  <!-- Imagen (CU-GP-C-003: clic lleva al detalle) -->
+  <a [routerLink]="['/catalogo', p.id]" class="relative block aspect-[4/3] overflow-hidden bg-stone-100">
+    @if (p.url_imagen) {
+      <img
+        [src]="p.url_imagen"
+        [alt]="p.nombre"
+        loading="lazy"
+        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+      />
+    } @else {
+      <div class="flex h-full w-full items-center justify-center text-stone-400">
+        <i class="pi pi-image text-4xl"></i>
+      </div>
+    }
+
+    @if (p.stock <= stockBajo) {
+      <span class="absolute left-3 top-3 rounded-full bg-amber-100 px-3 py-1 text-xs font-medium text-amber-800">
+        ¡Últimas unidades!
+      </span>
+    }
+  </a>
+
+  <div class="flex flex-1 flex-col gap-2 p-4">
+    @if (p.categoria) {
+      <span class="text-xs uppercase tracking-wide text-stone-500">{{ p.categoria.nombre }}</span>
+    }
+
+    <a [routerLink]="['/catalogo', p.id]" class="line-clamp-2 font-semibold text-stone-800 hover:underline">
+      {{ p.nombre }}
+    </a>
+
+    @if (p.descripcion) {
+      <p class="line-clamp-2 text-sm text-stone-500">{{ p.descripcion }}</p>
+    }
+
+    <div class="mt-auto flex items-center justify-between gap-2 pt-3">
+      <span class="text-xl font-bold text-stone-900">
+        {{ p.precio | currency: 'ARS' : 'symbol-narrow' : '1.0-0' }}
+      </span>
+      <p-button
+        icon="pi pi-shopping-cart"
+        label="Agregar"
+        size="small"
+        (onClick)="agregar.emit(p)"
+      />
+    </div>
+  </div>
+</article>
