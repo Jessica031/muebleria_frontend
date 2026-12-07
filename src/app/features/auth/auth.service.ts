@@ -43,4 +43,13 @@ export class AuthService {
     localStorage.removeItem('role');
     this.token.set(null);
   }
+
+  register(name: string, apellido: string, email: string, password: string) {
+    return this.httpClient.post<RegisterResponse>(`${this.apiURL}register`, {
+      name,
+      apellido,
+      email,
+      password,
+    })
+  }
 }

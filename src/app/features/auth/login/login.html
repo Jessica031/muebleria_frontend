@@ -70,13 +70,12 @@
                   placeholder="Tu contraseña">
 
                 <button type="button"
-                  (click)="passwordInput.type = passwordInput.type === 'password' ? 'text' : 'password'"
-                  [attr.aria-label]="passwordInput.type === 'password' ? 'Mostrar contraseña' : 'Ocultar contraseña'"
-                  class="absolute right-3.5 top-1/2 -translate-y-1/2 text-tertiary-500 hover:text-primary-500 transition">
-                  <span class="material-symbols-outlined text-lg">
-                    {{ passwordInput.type === 'password' ? 'visibility' : 'visibility_off' }}
-                  </span>
-                </button>
+  (click)="passwordInput.type = passwordInput.type === 'password' ? 'text' : 'password'"
+  [attr.aria-label]="passwordInput.type === 'password' ? 'Mostrar contraseña' : 'Ocultar contraseña'"
+  class="absolute right-3.5 top-1/2 -translate-y-1/2 text-tertiary-500 hover:text-primary-500 transition">
+  <i class="pi" [class.pi-eye]="passwordInput.type === 'password'"
+                [class.pi-eye-slash]="passwordInput.type !== 'password'"></i>
+</button>
               </div>
 
               @if (formLogin.get('password')?.invalid && formLogin.get('password')?.touched) {

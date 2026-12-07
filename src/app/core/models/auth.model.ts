@@ -11,3 +11,14 @@ export interface LoginResponse {
   };
   role: Role;
 }
+export interface RegisterResponse {
+  message: string;
+  user: {
+    id: number;
+    email: string;
+    name: string;
+    apellido: string;
+    password: string;
+  };
+  role: Role;
+}
