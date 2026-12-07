@@ -2,12 +2,12 @@
 
   <!-- Barra principal -->
   <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-    <a routerLink="/" class="flex items-center gap-2 font-bold text-xl text-[var(--p-primary-color)]">
+    <a routerLink="/" class="flex items-center gap-2 font-bold text-xl text-[var(--p-primary-color)] shrink-0">
       <i class="pi pi-home text-2xl"></i>
       <span>Dream House Decor</span>
     </a>
 
-    <nav class="hidden md:flex items-center gap-6 font-medium">
+    <nav class="hidden md:flex items-center gap-6 font-medium shrink-0">
       <a routerLink="/"
          routerLinkActive="text-[var(--p-primary-color)]"
          [routerLinkActiveOptions]="{ exact: true }"
@@ -17,7 +17,20 @@
          class="hover:text-[var(--p-primary-color)]">Catálogo</a>
     </nav>
 
-    <div class="flex items-center gap-2">
+    <!-- Buscador (CU-GP-C-004) -->
+    <form (ngSubmit)="buscar()" role="search" class="hidden md:flex flex-1 max-w-md items-center gap-2">
+      <input
+        pInputText
+        type="search"
+        name="q"
+        placeholder="Buscar muebles, mesas, sillas…"
+        class="w-full"
+        [(ngModel)]="termino"
+      />
+      <p-button type="submit" icon="pi pi-search" [text]="true" ariaLabel="Buscar" />
+    </form>
+
+    <div class="flex items-center gap-2 shrink-0">
       @if (auth.isLoggedIn()) {
         <p-button label="Salir" icon="pi pi-sign-out" [text]="true" severity="secondary" (onClick)="salir()" />
       } @else {
@@ -35,7 +48,7 @@
         }
       </a>
 
-      <p-button icon="pi pi-bars" [text]="true" class="md:hidden" (onClick)="toggleMenu()" aria-label="Menú" />
+      <p-button icon="pi pi-bars" [text]="true" class="md:hidden" (onClick)="toggleMenu()" ariaLabel="Menú" />
     </div>
   </div>
 
@@ -55,6 +68,13 @@
   @if (menuAbierto()) {
     <div class="md:hidden border-t border-[var(--p-content-border-color)] px-4 py-3 flex flex-col gap-3"
          (click)="menuAbierto.set(false)">
+
+      <!-- Buscador mobile: stopPropagation para que el menú no se cierre al tocar el input -->
+      <form (ngSubmit)="buscar()" (click)="$event.stopPropagation()" role="search" class="flex gap-2">
+        <input pInputText type="search" name="qMobile" placeholder="Buscar…" class="w-full" [(ngModel)]="termino" />
+        <p-button type="submit" icon="pi pi-search" ariaLabel="Buscar" />
+      </form>
+
       <a routerLink="/">Inicio</a>
       <a routerLink="/catalogo">Catálogo</a>
 

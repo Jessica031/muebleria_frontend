@@ -1,0 +1,242 @@
+<!-- Colores: todos salen de tu preset (my-preset) vía variables de PrimeNG
+     primary-500  #46220F café   |  tertiary-500 #AA7444 caramelo
+     surface-100  #fef9f4 crema  |  surface-500  #F0C095 arena          -->
+
+<p-toast position="bottom-right" />
+
+<!-- ===================== BARRA DE BENEFICIOS ===================== -->
+<div class="bg-[var(--p-tertiary-500,#AA7444)] text-white">
+  <ul class="mx-auto flex max-w-7xl items-center justify-center gap-x-8 px-4 py-2 text-xs font-medium tracking-wide sm:text-sm">
+    @for (b of beneficios; track b.texto) {
+      <li class="items-center gap-2" [class]="$index === 0 ? 'flex' : 'hidden sm:flex'">
+        <i [class]="b.icono"></i>
+        <span>{{ b.texto }}</span>
+      </li>
+    }
+  </ul>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<section class="relative overflow-hidden bg-[var(--p-surface-100)]">
+  <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 md:grid-cols-2 md:py-24">
+    <!-- Texto -->
+    <div class="relative z-10 flex flex-col items-start gap-6">
+      <span
+        class="inline-flex items-center gap-2 rounded-full border border-[var(--p-tertiary-300,#ddc7b4)] bg-white/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--p-tertiary-600,#90633a)]"
+      >
+        <span class="h-1.5 w-1.5 rounded-full bg-[var(--p-tertiary-500,#AA7444)]"></span>
+        Decoración y muebles
+      </span>
+
+      <h1 class="text-4xl font-bold leading-[1.1] text-[var(--p-primary-500)] md:text-6xl">
+        Muebles que hacen de tu casa
+        <span class="text-[var(--p-tertiary-500,#AA7444)]">tu hogar</span>
+      </h1>
+
+      <p class="max-w-lg text-lg leading-relaxed text-[var(--p-primary-400)]">
+        Piezas pensadas para durar, con materiales nobles y la calidez que tu espacio necesita.
+      </p>
+
+      <div class="flex flex-wrap gap-3">
+        <p-button label="Ver catálogo" icon="pi pi-arrow-right" iconPos="right" size="large" routerLink="/catalogo" />
+        <p-button
+          label="Novedades"
+          size="large"
+          [outlined]="true"
+          routerLink="/catalogo"
+          [queryParams]="{ orden: 'recientes' }"
+        />
+      </div>
+
+      <dl class="mt-4 grid w-full max-w-md grid-cols-3 gap-4 border-t border-[var(--p-surface-300)] pt-6">
+        <div>
+          <dt class="text-2xl font-bold text-[var(--p-primary-500)]">12</dt>
+          <dd class="text-xs text-[var(--p-primary-400)]">cuotas sin interés</dd>
+        </div>
+        <div>
+          <dt class="text-2xl font-bold text-[var(--p-primary-500)]">40%</dt>
+          <dd class="text-xs text-[var(--p-primary-400)]">OFF en efectivo</dd>
+        </div>
+        <div>
+          <dt class="text-2xl font-bold text-[var(--p-primary-500)]">
+            <i class="pi pi-map-marker text-xl"></i>
+          </dt>
+          <dd class="text-xs text-[var(--p-primary-400)]">envíos a todo el país</dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- Composición decorativa de arcos (reemplazable por una foto, ver comentario) -->
+    <!--
+      Para usar una foto: guardala en /public/img/hero.jpg y reemplazá el arco del medio por
+      <img src="/img/hero.jpg" alt="" class="h-full w-full rounded-t-full object-cover" />
+    -->
+    <div class="relative hidden h-[460px] md:block" aria-hidden="true">
+      <!-- arco trasero -->
+      <div class="absolute bottom-0 left-4 h-[340px] w-48 rounded-t-full bg-[var(--p-surface-400)]"></div>
+      <!-- arco principal -->
+      <div
+        class="absolute bottom-0 left-1/2 flex h-[440px] w-64 -translate-x-1/2 items-center justify-center rounded-t-full bg-[var(--p-primary-500)] shadow-2xl"
+      >
+        <div class="flex flex-col items-center gap-3 text-[var(--p-surface-300)]">
+          <i class="pi pi-home text-6xl"></i>
+          <span class="text-sm font-semibold uppercase tracking-[0.3em]">Dream House</span>
+        </div>
+      </div>
+      <!-- arco delantero -->
+      <div class="absolute bottom-0 right-4 h-[260px] w-44 rounded-t-full bg-[var(--p-tertiary-500,#AA7444)]"></div>
+
+      <!-- tarjetita flotante -->
+      <div class="absolute right-0 top-10 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-lg">
+        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--p-surface-200)] text-[var(--p-tertiary-600,#90633a)]">
+          <i class="pi pi-truck"></i>
+        </span>
+        <div class="text-sm">
+          <p class="font-semibold text-[var(--p-primary-500)]">Envío a domicilio</p>
+          <p class="text-xs text-[var(--p-primary-400)]">A todo el país</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- manchas de color de fondo -->
+  <div class="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-[var(--p-surface-300)] opacity-50 blur-3xl"></div>
+  <div class="pointer-events-none absolute -bottom-40 right-1/3 h-80 w-80 rounded-full bg-[var(--p-surface-400)] opacity-30 blur-3xl"></div>
+</section>
+
+<!-- ===================== CATEGORÍAS ===================== -->
+<section class="mx-auto max-w-7xl px-4 py-16">
+  <div class="mb-8 flex items-end justify-between gap-4">
+    <div>
+      <p class="mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--p-tertiary-500,#AA7444)]">Ambientes</p>
+      <h2 class="text-3xl font-bold text-[var(--p-primary-500)]">Explorá por espacio</h2>
+    </div>
+    <a routerLink="/catalogo" class="hidden items-center gap-1 text-sm font-semibold text-[var(--p-primary-500)] hover:underline sm:flex">
+      Ver todo <i class="pi pi-arrow-right text-xs"></i>
+    </a>
+  </div>
+
+  @if (categoriasMadre() === null) {
+    <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
+      @for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track i) {
+        <p-skeleton height="9rem" borderRadius="1rem" />
+      }
+    </div>
+  } @else if (categoriasMadre()!.length) {
+    <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
+      @for (cat of categoriasMadre(); track cat.id; let i = $index) {
+        <a
+          routerLink="/catalogo"
+          [queryParams]="{ categoria: cat.id }"
+          class="group relative flex h-36 flex-col justify-between overflow-hidden rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+          [class]="
+            i % 4 === 0
+              ? 'bg-[var(--p-primary-500)] text-[var(--p-surface-100)]'
+              : i % 4 === 1
+                ? 'bg-[var(--p-surface-200)] text-[var(--p-primary-500)]'
+                : i % 4 === 2
+                  ? 'bg-[var(--p-tertiary-500,#AA7444)] text-white'
+                  : 'bg-[var(--p-surface-400)] text-[var(--p-primary-500)]'
+          "
+        >
+          <i
+            [class]="iconoCategoria(cat.nombre)"
+            class="absolute -bottom-3 -right-3 text-7xl opacity-10 transition-transform duration-300 group-hover:scale-110"
+          ></i>
+          <span class="flex h-10 w-10 items-center justify-center rounded-full bg-white/20">
+            <i [class]="iconoCategoria(cat.nombre)"></i>
+          </span>
+          <div>
+            <span class="block text-base font-semibold leading-tight">{{ cat.nombre }}</span>
+            <span class="mt-1 flex items-center gap-1 text-xs opacity-80">
+              Ver productos
+              <i class="pi pi-arrow-right text-[10px] transition-transform group-hover:translate-x-1"></i>
+            </span>
+          </div>
+        </a>
+      }
+    </div>
+  }
+</section>
+
+<!-- ===================== NOVEDADES ===================== -->
+<section class="bg-[var(--p-surface-50)]">
+  <div class="mx-auto max-w-7xl px-4 py-16">
+    <div class="mb-8 flex items-end justify-between gap-4">
+      <div>
+        <p class="mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--p-tertiary-500,#AA7444)]">Recién llegados</p>
+        <h2 class="text-3xl font-bold text-[var(--p-primary-500)]">Novedades</h2>
+      </div>
+      <a
+        routerLink="/catalogo"
+        [queryParams]="{ orden: 'recientes' }"
+        class="flex items-center gap-1 text-sm font-semibold text-[var(--p-primary-500)] hover:underline"
+      >
+        Ver más <i class="pi pi-arrow-right text-xs"></i>
+      </a>
+    </div>
+
+    @if (cargandoNovedades()) {
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        @for (i of [1, 2, 3, 4]; track i) {
+          <p-skeleton height="22rem" borderRadius="0.75rem" />
+        }
+      </div>
+    } @else if (novedades()!.length === 0) {
+      <p class="rounded-2xl border border-[var(--p-surface-300)] bg-white p-10 text-center text-[var(--p-primary-400)]">
+        Disculpa, no hay productos disponibles por el momento.
+      </p>
+    } @else {
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        @for (producto of novedades(); track producto.id) {
+          <app-card-producto [producto]="producto" (agregar)="agregarAlCarrito($event)" />
+        }
+      </div>
+    }
+  </div>
+</section>
+
+<!-- ===================== POR QUÉ ELEGIRNOS ===================== -->
+<section class="mx-auto max-w-7xl px-4 py-16">
+  <div class="mb-10 text-center">
+    <p class="mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--p-tertiary-500,#AA7444)]">Dream House Decor</p>
+    <h2 class="text-3xl font-bold text-[var(--p-primary-500)]">¿Por qué elegirnos?</h2>
+  </div>
+
+  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    @for (m of motivos; track m.titulo) {
+      <div class="flex flex-col items-center gap-3 rounded-2xl border border-[var(--p-surface-200)] bg-white p-6 text-center transition-shadow hover:shadow-md">
+        <span class="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--p-surface-100)] text-xl text-[var(--p-tertiary-500,#AA7444)]">
+          <i [class]="m.icono"></i>
+        </span>
+        <h3 class="font-semibold text-[var(--p-primary-500)]">{{ m.titulo }}</h3>
+        <p class="text-sm leading-relaxed text-[var(--p-primary-400)]">{{ m.texto }}</p>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- ===================== BANNER PROMO ===================== -->
+<section class="mx-auto max-w-7xl px-4 pb-20">
+  <div class="relative overflow-hidden rounded-3xl bg-[var(--p-primary-500)] px-6 py-14 md:px-16">
+    <!-- arcos decorativos -->
+    <div class="pointer-events-none absolute -right-10 bottom-0 hidden h-64 w-40 rounded-t-full bg-[var(--p-tertiary-500,#AA7444)] opacity-80 md:block"></div>
+    <div class="pointer-events-none absolute right-28 bottom-0 hidden h-44 w-32 rounded-t-full bg-[var(--p-surface-500)] opacity-30 md:block"></div>
+
+    <div class="relative z-10 flex max-w-xl flex-col items-start gap-5">
+      <span class="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--p-surface-300)]">
+        Promo del mes
+      </span>
+      <h2 class="text-3xl font-bold leading-tight text-white md:text-4xl">
+        40% OFF pagando en efectivo o transferencia
+      </h2>
+      <p class="text-[var(--p-surface-300)]">O hasta 12 cuotas sin interés con todas las tarjetas.</p>
+      <a
+        routerLink="/catalogo"
+        class="inline-flex items-center gap-2 rounded-full bg-[var(--p-surface-100)] px-6 py-3 font-semibold text-[var(--p-primary-500)] transition-colors hover:bg-white"
+      >
+        Comprar ahora <i class="pi pi-arrow-right text-sm"></i>
+      </a>
+    </div>
+  </div>
+</section>

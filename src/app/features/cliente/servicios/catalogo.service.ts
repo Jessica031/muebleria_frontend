@@ -10,7 +10,7 @@ import { Producto } from '../../../core/models/producto.model';
 @Injectable({ providedIn: 'root' })
 export class CatalogoService {
   private readonly http = inject(HttpClient);
-  private readonly apiURL = `${environment.apiURL}/catalogo`;
+  private readonly apiURL = `${environment.apiURL}catalogo`;
 
   /**
    * CU-GP-C-001 / 002 / 004.

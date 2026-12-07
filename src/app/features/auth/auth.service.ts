@@ -1,7 +1,7 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { finalize, tap } from 'rxjs';
-import { LoginResponse } from '../../core/models/auth.model';
+import { LoginResponse, RegisterResponse} from '../../core/models/auth.model';
 import { environment } from '../../../environments/environments';
 
 @Injectable({
