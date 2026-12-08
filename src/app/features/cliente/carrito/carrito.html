@@ -1,0 +1,127 @@
+<section class="mx-auto max-w-6xl px-4 py-8">
+  <header class="mb-6">
+    <h1 class="text-3xl font-semibold text-stone-800">Mi carrito</h1>
+    @if (!cart.vacio()) {
+      <p class="text-stone-500">
+        {{ cart.cantidadTotal() }} {{ cart.cantidadTotal() === 1 ? 'producto' : 'productos' }}
+      </p>
+    }
+  </header>
+
+  @if (compraFinalizada()) {
+    <!-- ===== Compra realizada ===== -->
+    <div class="flex flex-col items-center gap-4 rounded-xl border border-green-200 bg-green-50 p-10 text-center">
+      <i class="pi pi-check-circle text-5xl text-green-600"></i>
+      <h2 class="text-xl font-semibold text-stone-800">¡Gracias por tu compra!</h2>
+      <p class="text-stone-600">Te vamos a contactar para coordinar la entrega.</p>
+      <p-button label="Seguir comprando" icon="pi pi-arrow-left" routerLink="/catalogo" />
+    </div>
+
+  } @else if (cart.vacio()) {
+    <!-- ===== Carrito vacío ===== -->
+    <div class="flex flex-col items-center gap-4 rounded-xl border border-stone-200 bg-stone-50 p-10 text-center">
+      <i class="pi pi-shopping-cart text-5xl text-stone-400"></i>
+      <p class="text-lg text-stone-700">Tu carrito está vacío.</p>
+      <p-button label="Ir al catálogo" icon="pi pi-th-large" routerLink="/catalogo" />
+    </div>
+
+  } @else {
+    <div class="grid gap-8 lg:grid-cols-3">
+      <!-- ===================== PRODUCTOS ===================== -->
+      <div class="flex flex-col gap-4 lg:col-span-2">
+        @for (item of cart.items(); track item.producto.id) {
+          @let p = item.producto;
+
+          <article class="flex flex-col gap-4 rounded-xl border border-stone-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center">
+            <!-- Imagen -->
+            <a [routerLink]="['/catalogo', p.id]"
+               class="h-24 w-24 shrink-0 overflow-hidden rounded-lg bg-stone-100">
+              @if (p.url_imagen) {
+                <img [src]="p.url_imagen" [alt]="p.nombre" class="h-full w-full object-cover" />
+              } @else {
+                <div class="flex h-full w-full items-center justify-center text-stone-400">
+                  <i class="pi pi-image text-2xl"></i>
+                </div>
+              }
+            </a>
+
+            <!-- Nombre y precio unitario -->
+            <div class="min-w-0 flex-1">
+              @if (p.categoria) {
+                <span class="text-xs uppercase tracking-wide text-stone-500">{{ p.categoria.nombre }}</span>
+              }
+              <a [routerLink]="['/catalogo', p.id]"
+                 class="line-clamp-2 font-semibold text-stone-800 hover:underline">
+                {{ p.nombre }}
+              </a>
+              <p class="text-sm text-stone-500">
+                {{ p.precio | currency: 'ARS' : 'symbol-narrow' : '1.0-0' }} c/u
+              </p>
+            </div>
+
+            <!-- Cantidad -->
+            <div class="flex items-center gap-2">
+              <p-button icon="pi pi-minus" size="small" [rounded]="true" [outlined]="true"
+                        severity="secondary" ariaLabel="Restar"
+                        [disabled]="item.cantidad <= 1" (onClick)="restar(item)" />
+              <span class="w-8 text-center font-semibold text-stone-800">{{ item.cantidad }}</span>
+              <p-button icon="pi pi-plus" size="small" [rounded]="true" [outlined]="true"
+                        severity="secondary" ariaLabel="Sumar"
+                        [disabled]="item.cantidad >= p.stock" (onClick)="sumar(item)" />
+            </div>
+
+            <!-- Subtotal -->
+            <span class="text-lg font-bold text-stone-900 sm:w-32 sm:text-right">
+              {{ subtotal(item) | currency: 'ARS' : 'symbol-narrow' : '1.0-0' }}
+            </span>
+
+            <!-- Eliminar -->
+            <p-button icon="pi pi-trash" severity="danger" [rounded]="true" [text]="true"
+                      ariaLabel="Eliminar" (onClick)="quitar(item)" />
+          </article>
+        }
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <a routerLink="/catalogo" class="inline-flex items-center gap-2 text-sm text-stone-600 hover:text-amber-800">
+            <i class="pi pi-arrow-left"></i> Seguir comprando
+          </a>
+          <p-button label="Vaciar carrito" icon="pi pi-trash" size="small" severity="secondary"
+                    [text]="true" (onClick)="vaciar()" />
+        </div>
+      </div>
+
+      <!-- ===================== RESUMEN ===================== -->
+      <aside class="flex h-fit flex-col gap-4 rounded-xl border border-stone-200 bg-white p-5 shadow-sm lg:sticky lg:top-24">
+        <h2 class="font-semibold text-stone-800">Resumen de compra</h2>
+
+        <div class="flex justify-between text-stone-600">
+          <span>Productos ({{ cart.cantidadTotal() }})</span>
+          <span>{{ cart.total() | currency: 'ARS' : 'symbol-narrow' : '1.0-0' }}</span>
+        </div>
+        <div class="flex justify-between text-stone-600">
+          <span>Envío</span>
+          <span class="text-green-700">A coordinar</span>
+        </div>
+
+        <div class="flex justify-between border-t border-stone-200 pt-4 text-xl font-bold text-stone-900">
+          <span>Total</span>
+          <span>{{ cart.total() | currency: 'ARS' : 'symbol-narrow' : '1.0-0' }}</span>
+        </div>
+
+        @if (pedirLogin() && !auth.isLoggedIn()) {
+          <div class="flex flex-col gap-3 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+            <p><i class="pi pi-info-circle mr-1"></i> Para finalizar la compra tenés que iniciar sesión.</p>
+            <div class="flex gap-2">
+              <p-button label="Ingresar" size="small" routerLink="/login" />
+              <p-button label="Registrarse" size="small" [outlined]="true" routerLink="/registro" />
+            </div>
+            <p class="text-xs text-amber-800">Tu carrito queda guardado.</p>
+          </div>
+        }
+
+        <p-button label="Finalizar compra" icon="pi pi-check" size="large"
+                  styleClass="w-full" [loading]="procesando()" (onClick)="finalizarCompra()" />
+      </aside>
+    </div>
+  }
+</section>

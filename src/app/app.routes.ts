@@ -25,10 +25,10 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/cliente/detalle-producto/detalle-producto').then(m => m.DetalleProducto),
       },
-      // {
-      //   path: 'carrito',
-      //   loadComponent: () => import('./features/cliente/carrito/carrito').then(m => m.Carrito),
-      // },
+       {
+         path: 'carrito',
+         loadComponent: () => import('./features/cliente/carrito/carrito').then(m => m.Carrito),
+       },
     ],
   },
 
