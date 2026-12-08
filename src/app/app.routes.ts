@@ -3,7 +3,7 @@ import { AdminLayoutComponent } from './core/admin-layouts/admin-layout';
 import { PublicLayoutComponent } from './core/public-layouts/public-layout';
 import { LoginComponent } from './features/auth/login/login';
 import { Register } from './features/auth/registro/registro';
-// import { adminGuard } from './core/guards/admin.guard'; // ← descomentá con el nombre real de tu guard
+import { adminGuard } from './core/guards/admin.guard'; 
 
 export const routes: Routes = [
   // ---- Rutas públicas (cliente) ----
@@ -40,7 +40,7 @@ export const routes: Routes = [
   {
     path: 'admin',
     component: AdminLayoutComponent,
-    // canActivate: [adminGuard], // ← protege todo el panel
+    canActivate: [adminGuard], 
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       {
