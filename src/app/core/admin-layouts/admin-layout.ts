@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
  
-import { SidebarComponent } from '../components/siderbar/sidebar';
+import { SidebarComponent } from '../components/sidebar/sidebar';
 import { HeaderComponent } from '../../shared/components/header/header';
 import { FooterComponent } from '../../shared/components/footer/footer';
  
