@@ -30,12 +30,13 @@ export class AuthService {
     }));
   }
 
-  logout() {
-    return this.httpClient.post<any>(`${this.apiURL}logout`, {}).pipe(
-      // finalize: se limpia aunque el backend falle (ej. token ya vencido)
-      finalize(() => this.limpiarSesion())
-    );
-  }
+ logout() {
+  return this.httpClient.post<any>(`${this.apiURL}logout`, {}, {
+    headers: { Authorization: `Bearer ${this.token()}` }
+  }).pipe(
+    finalize(() => this.limpiarSesion())
+  );
+}
 
   private limpiarSesion(): void {
     localStorage.removeItem('access_token');

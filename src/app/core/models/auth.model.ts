@@ -1,4 +1,4 @@
-export type Role = 'Admistrador' | 'Cliente';
+export type Role = 'Administrador' | 'Cliente';
 
 export interface LoginResponse {
   message: string;

@@ -112,7 +112,7 @@
           <div class="flex flex-col gap-3 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
             <p><i class="pi pi-info-circle mr-1"></i> Para finalizar la compra tenés que iniciar sesión.</p>
             <div class="flex gap-2">
-              <p-button label="Ingresar" size="small" routerLink="/login" />
+              <p-button label="Ingresar" size="small" routerLink="/login" [queryParams]="{ returnUrl: '/carrito' }"  />
               <p-button label="Registrarse" size="small" [outlined]="true" routerLink="/registro" />
             </div>
             <p class="text-xs text-amber-800">Tu carrito queda guardado.</p>

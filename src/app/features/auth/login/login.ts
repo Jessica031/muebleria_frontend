@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MessageService } from 'primeng/api';
 import { Button } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
@@ -20,6 +20,7 @@ export class LoginComponent {
   private authService = inject(AuthService);
   private router = inject(Router);
   private toastService = inject(MessageService);
+  private route = inject(ActivatedRoute);
 
   protected isLoading = signal(false);
 
@@ -49,7 +50,13 @@ export class LoginComponent {
           severity: 'success', summary: response.message,
           detail: `Se ha iniciado sesión como ${response.role}`, life: 5000
         });
-        this.router.navigate(['/admin/dashboard/panel-control']);
+                if (response.role === 'Cliente') {
+          // Si vino desde otra página (ej. el carrito), vuelve ahí; si no, al inicio
+          const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+          this.router.navigateByUrl(returnUrl ?? '/');
+        } else {
+          this.router.navigate(['/admin/dashboard/panel-control']);
+        }
 
       },
       error: (error: HttpErrorResponse) => {
