@@ -7,7 +7,7 @@ import { CheckboxModule } from 'primeng/checkbox';
 import { ButtonModule } from 'primeng/button';
 import { SelectModule } from 'primeng/select';
 import { AuthService } from './../auth.service';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { MessageService } from 'primeng/api';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -18,14 +18,15 @@ import { HttpErrorResponse } from '@angular/common/http';
   selector: 'app-register',
   standalone: true,
   imports: [
-    CommonModule, 
-    ReactiveFormsModule, 
-    InputTextModule, 
-    PasswordModule, 
-    SelectModule, 
-    CheckboxModule, 
-    ButtonModule
-  ],
+    CommonModule,
+    ReactiveFormsModule,
+    InputTextModule,
+    PasswordModule,
+    SelectModule,
+    CheckboxModule,
+    ButtonModule,
+    RouterLink
+],
   templateUrl: './registro.html'
 })
 
