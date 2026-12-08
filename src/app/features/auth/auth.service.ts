@@ -18,6 +18,11 @@ export class AuthService {
   /** true si hay sesión iniciada. Se usa como función: auth.isLoggedIn() */
   readonly isLoggedIn = computed(() => !!this.token());
 
+  private readonly usuario = signal<LoginResponse['user'] | null>(this.leerUsuario());
+
+  readonly nombreUsuario = computed(() => this.usuario()?.name ?? '');
+
+
   login(email: string, password: string) {
     return this.httpClient.post<LoginResponse>(`${this.apiURL}login`, {
       email,
@@ -27,6 +32,7 @@ export class AuthService {
       localStorage.setItem('user_data', JSON.stringify(response.user));
       localStorage.setItem('role', response.role);
       this.token.set(response.access_token);
+      this.usuario.set(response.user);
     }));
   }
 
@@ -43,6 +49,7 @@ export class AuthService {
     localStorage.removeItem('user_data');
     localStorage.removeItem('role');
     this.token.set(null);
+    this.usuario.set(null);
   }
 
   register(name: string, apellido: string, email: string, password: string) {
@@ -52,5 +59,10 @@ export class AuthService {
       email,
       password,
     })
+  }
+
+  private leerUsuario(): LoginResponse['user'] | null {
+  const data = localStorage.getItem('user_data');
+  return data ? JSON.parse(data) : null;
   }
 }

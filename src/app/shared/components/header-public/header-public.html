@@ -3,47 +3,42 @@
   <!-- Barra principal -->
   <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
     <a routerLink="/" class="flex items-center gap-2 font-bold text-xl text-[var(--p-primary-color)] shrink-0">
-      <img src="/logo.jpg" alt="Dream House Decor Logo" class="w-50 h-15 object-cover" routerLink="/inicio"/>
+      <img src="/logo.jpg" alt="Dream House Decor Logo" class="w-50 h-15 object-cover" routerLink="/inicio" />
     </a>
 
     <nav class="hidden md:flex items-center gap-6 font-medium shrink-0">
-      <a routerLink="/"
-         routerLinkActive="text-[var(--p-primary-color)]"
-         [routerLinkActiveOptions]="{ exact: true }"
-         class="hover:text-[var(--p-primary-color)]">Inicio</a>
-      <a routerLink="/catalogo"
-         routerLinkActive="text-[var(--p-primary-color)]"
-         class="hover:text-[var(--p-primary-color)]">Catálogo</a>
+      <a routerLink="/" routerLinkActive="text-[var(--p-primary-color)]" [routerLinkActiveOptions]="{ exact: true }"
+        class="hover:text-[var(--p-primary-color)]">Inicio</a>
+      <a routerLink="/catalogo" routerLinkActive="text-[var(--p-primary-color)]"
+        class="hover:text-[var(--p-primary-color)]">Catálogo</a>
     </nav>
 
     <!-- Buscador (CU-GP-C-004) -->
     <form (ngSubmit)="buscar()" role="search" class="hidden md:flex flex-1 max-w-md items-center gap-2">
-      <input
-        pInputText
-        type="search"
-        name="q"
-        placeholder="Buscar muebles, mesas, sillas…"
-        class="w-full"
-        [(ngModel)]="termino"
-      />
+      <input pInputText type="search" name="q" placeholder="Buscar muebles, mesas, sillas…" class="w-full"
+        [(ngModel)]="termino" />
       <p-button type="submit" icon="pi pi-search" [text]="true" ariaLabel="Buscar" />
     </form>
 
     <div class="flex items-center gap-2 shrink-0">
       @if (auth.isLoggedIn()) {
-        <p-button label="Salir" icon="pi pi-sign-out" [text]="true" severity="secondary" (onClick)="salir()" />
+      <span class="hidden sm:flex items-center gap-2 text-sm text-stone-700">
+        <i class="pi pi-user"></i>
+        Hola, <strong>{{ auth.nombreUsuario() }}</strong>
+      </span>
+      <p-button label="Salir" icon="pi pi-sign-out" [text]="true" severity="secondary" (onClick)="salir()" />
       } @else {
-        <p-button label="Ingresar" [text]="true" routerLink="/login" class="hidden sm:inline-flex" />
-        <p-button label="Registrarse" [outlined]="true" routerLink="/registro" class="hidden sm:inline-flex" />
+      <p-button label="Ingresar" [text]="true" routerLink="/login" class="hidden sm:inline-flex" />
+      <p-button label="Registrarse" [outlined]="true" routerLink="/registro" class="hidden sm:inline-flex" />
       }
 
       <a routerLink="/carrito" aria-label="Ver carrito">
         @if (cart.cantidadTotal() > 0) {
-          <p-overlaybadge [value]="cart.cantidadTotal()" severity="danger">
-            <i class="pi pi-shopping-cart text-2xl p-2"></i>
-          </p-overlaybadge>
-        } @else {
+        <p-overlaybadge [value]="cart.cantidadTotal()" severity="danger">
           <i class="pi pi-shopping-cart text-2xl p-2"></i>
+        </p-overlaybadge>
+        } @else {
+        <i class="pi pi-shopping-cart text-2xl p-2"></i>
         }
       </a>
 
@@ -55,37 +50,42 @@
   <div class="hidden md:block bg-[var(--p-primary-color)] text-[var(--p-primary-contrast-color)]">
     <div class="max-w-7xl mx-auto px-4 h-10 flex items-center gap-6 text-sm overflow-x-auto">
       @for (cat of madres(); track cat.id) {
-        <a [routerLink]="['/catalogo']" [queryParams]="{ categoria: cat.id }"
-           class="whitespace-nowrap opacity-90 hover:opacity-100 hover:underline">
-          {{ cat.nombre }}
-        </a>
+      <a [routerLink]="['/catalogo']" [queryParams]="{ categoria: cat.id }"
+        class="whitespace-nowrap opacity-90 hover:opacity-100 hover:underline">
+        {{ cat.nombre }}
+      </a>
       }
     </div>
   </div>
 
   <!-- Menú mobile -->
   @if (menuAbierto()) {
-    <div class="md:hidden border-t border-[var(--p-content-border-color)] px-4 py-3 flex flex-col gap-3"
-         (click)="menuAbierto.set(false)">
+  <div class="md:hidden border-t border-[var(--p-content-border-color)] px-4 py-3 flex flex-col gap-3"
+    (click)="menuAbierto.set(false)">
 
-      <!-- Buscador mobile: stopPropagation para que el menú no se cierre al tocar el input -->
-      <form (ngSubmit)="buscar()" (click)="$event.stopPropagation()" role="search" class="flex gap-2">
-        <input pInputText type="search" name="qMobile" placeholder="Buscar…" class="w-full" [(ngModel)]="termino" />
-        <p-button type="submit" icon="pi pi-search" ariaLabel="Buscar" />
-      </form>
+    <!-- Buscador mobile: stopPropagation para que el menú no se cierre al tocar el input -->
+    <form (ngSubmit)="buscar()" (click)="$event.stopPropagation()" role="search" class="flex gap-2">
+      <input pInputText type="search" name="qMobile" placeholder="Buscar…" class="w-full" [(ngModel)]="termino" />
+      <p-button type="submit" icon="pi pi-search" ariaLabel="Buscar" />
+    </form>
 
-      <a routerLink="/">Inicio</a>
-      <a routerLink="/catalogo">Catálogo</a>
+    <a routerLink="/">Inicio</a>
+    <a routerLink="/catalogo">Catálogo</a>
 
-      @for (cat of madres(); track cat.id) {
-        <a [routerLink]="['/catalogo']" [queryParams]="{ categoria: cat.id }"
-           class="pl-3 text-[var(--p-text-muted-color)]">{{ cat.nombre }}</a>
-      }
+    @for (cat of madres(); track cat.id) {
+    <a [routerLink]="['/catalogo']" [queryParams]="{ categoria: cat.id }"
+      class="pl-3 text-[var(--p-text-muted-color)]">{{ cat.nombre }}</a>
+    }
 
-      @if (!auth.isLoggedIn()) {
-        <a routerLink="/login">Ingresar</a>
-        <a routerLink="/registro">Registrarse</a>
-      }
-    </div>
+    @if (!auth.isLoggedIn()) {
+    <a routerLink="/login">Ingresar</a>
+    <a routerLink="/registro">Registrarse</a>
+    } @else {
+    <span class="flex items-center gap-2 text-stone-700">
+      <i class="pi pi-user"></i> Hola, <strong>{{ auth.nombreUsuario() }}</strong>
+    </span>
+    <button type="button" class="text-left" (click)="salir()">Salir</button>
+    }
+  </div>
   }
 </header>

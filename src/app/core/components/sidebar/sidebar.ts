@@ -4,9 +4,10 @@ import { Router, RouterModule, RouterLink, RouterLinkActive } from '@angular/rou
 import { ButtonModule } from 'primeng/button';
 import { RippleModule } from 'primeng/ripple';
 import { AuthService } from '../../../features/auth/auth.service';
+import { ConfirmationService, MessageService } from 'primeng/api';
 
 interface NavItem {
-  icon: string; 
+  icon: string;
   label: string;
   route: string;
 }
@@ -19,8 +20,10 @@ interface NavItem {
 })
 export class SidebarComponent {
 
-    private router = inject(Router);
-    private authService = inject(AuthService);
+  private router = inject(Router);
+  private authService = inject(AuthService);
+  private confirmationService = inject(ConfirmationService);
+  private messageService = inject(MessageService);
 
   logoUrl =
     'https://lh3.googleusercontent.com/aida/AP1WRLvAICwuD1q3r_fGPeOpI4ifu__TySsb1KYG8khg28LL-WzE_sKpKwsXoQnfqY-69RHsfiXG4wouEV4K7rXVrQiZJXxv-pcWvI4MG6npJg-8xshn1lV8l38NQGVQe7F44mYP6n45mawHxRKLBdBjFN2W8DUl4frfRMe3mpOR1pE07In5P2Nf6CLmFZkYTCHNvopLH7_YxYh1SurBnkUp7VgacYq9QVkTy9x0mQM4Z1aKDlHEhpzuEw2xRzWr';
@@ -41,13 +44,32 @@ export class SidebarComponent {
     this.router.navigate(['/admin/dashboard/product/new']);
   }
 
-   onLogout(): void {
-    if (!confirm('¿Querés cerrar sesión?')) return;
+  onLogout(): void {
+    this.confirmationService.confirm({
+      header: 'Cerrar sesión',
+      message: '¿Seguro que querés salir del panel de administración?',
+      icon: 'pi pi-sign-out',
+      acceptButtonProps: { label: 'Sí, salir', severity: 'danger' },
+      rejectButtonProps: { label: 'Cancelar', severity: 'secondary', outlined: true },
+      accept: () => this.cerrarSesion(),
+    });
+  }
 
+  private cerrarSesion(): void {
     // subscribe es obligatorio: sin él la petición no se envía y no se limpia la sesión
     this.authService.logout().subscribe({
-      complete: () => this.router.navigate(['/login']),
-      error: () => this.router.navigate(['/login']), 
+      complete: () => this.despedir(),
+      error: () => this.despedir(), // igual se limpia la sesión (finalize en AuthService)
     });
+  }
+
+  private despedir(): void {
+    this.messageService.add({
+      severity: 'success',
+      summary: 'Sesión cerrada',
+      detail: 'Cerraste sesión correctamente. ¡Hasta pronto!',
+      life: 3000,
+    });
+    this.router.navigate(['/login']);
   }
 }

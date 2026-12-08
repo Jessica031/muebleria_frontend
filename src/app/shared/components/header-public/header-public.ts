@@ -9,6 +9,7 @@ import { OverlayBadgeModule } from 'primeng/overlaybadge';
 import { CartService } from '../../../features/cliente/servicios/cart.service';
 import { CatalogoService } from '../../../features/cliente/servicios/catalogo.service';
 import { AuthService } from '../../../features/auth/auth.service';
+import { ConfirmationService, MessageService } from 'primeng/api';
 
 @Component({
   selector: 'app-public-header',
@@ -26,6 +27,8 @@ export class PublicHeaderComponent {
   protected cart = inject(CartService);
   protected auth = inject(AuthService);
   private router = inject(Router);
+  private confirmationService = inject(ConfirmationService);
+  private messageService = inject(MessageService);
 
   protected madres = toSignal(
     inject(CatalogoService).getCategoriasMadre().pipe(catchError(() => of([]))),
@@ -33,7 +36,7 @@ export class PublicHeaderComponent {
   );
   protected menuAbierto = signal(false);
 
-  /** Texto del buscador (CU-GP-C-004) */
+  /** Texto del buscador */
   protected termino = signal('');
 
   toggleMenu(): void {
@@ -48,10 +51,31 @@ export class PublicHeaderComponent {
   }
 
   salir(): void {
-    // subscribe es obligatorio: sin él la petición no se envía y la sesión no se limpia
-    this.auth.logout().subscribe({
-      complete: () => this.router.navigate(['/']),
-      error: () => this.router.navigate(['/']), // igual se limpia la sesión (finalize en AuthService)
+    this.confirmationService.confirm({
+      header: 'Cerrar sesión',
+      message: '¿Querés cerrar tu sesión? Tu carrito queda guardado.',
+      icon: 'pi pi-sign-out',
+      acceptButtonProps: { label: 'Sí, salir', severity: 'danger' },
+      rejectButtonProps: { label: 'Cancelar', severity: 'secondary', outlined: true },
+      accept: () => {
+        // Guardamos el nombre "ANTES" de cerrar sesión, xq despues se borra
+        const nombre = this.auth.nombreUsuario();
+
+        this.auth.logout().subscribe({
+          complete: () => this.despedir(nombre),
+          error: () => this.despedir(nombre),
+        });
+      },
     });
+  }
+
+  private despedir(nombre: string): void {
+    this.messageService.add({
+      severity: 'info',
+      summary: nombre ? `¡Hasta pronto, ${nombre}!` : '¡Hasta pronto!',
+      detail: 'Cerraste sesión correctamente.',
+      life: 3000,
+    });
+    this.router.navigate(['/']);
   }
 }
