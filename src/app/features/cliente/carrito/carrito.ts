@@ -1,7 +1,7 @@
 import { CurrencyPipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { MessageService } from 'primeng/api';
+import { ConfirmationService, MessageService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 
 import { AuthService } from '../../auth/auth.service';
@@ -16,6 +16,7 @@ export class Carrito {
   protected readonly cart = inject(CartService);
   protected readonly auth = inject(AuthService);
   private readonly messageService = inject(MessageService); // lo provee el PublicLayout
+  private readonly confirmationService = inject(ConfirmationService);
 
   protected readonly procesando = signal(false);
   protected readonly compraFinalizada = signal(false);
@@ -43,22 +44,37 @@ export class Carrito {
     this.cart.actualizarCantidad(item.producto.id!, item.cantidad - 1);
   }
 
-  protected quitar(item: CartItem): void {
-    if (!confirm(`¿Quitar "${item.producto.nombre}" del carrito?`)) return;
-
-    this.cart.quitar(item.producto.id!);
-    this.messageService.add({
-      severity: 'info',
-      summary: 'Producto eliminado',
-      detail: item.producto.nombre,
-      life: 2500,
+    protected quitar(item: CartItem): void {
+    this.confirmationService.confirm({
+      header: 'Quitar producto',
+      message: `¿Querés quitar "${item.producto.nombre}" del carrito?`,
+      icon: 'pi pi-trash',
+      acceptButtonProps: { label: 'Sí, quitar', severity: 'danger' },
+      rejectButtonProps: { label: 'Cancelar', severity: 'secondary', outlined: true },
+      accept: () => {
+        this.cart.quitar(item.producto.id!);
+        this.messageService.add({
+          severity: 'info',
+          summary: 'Producto eliminado',
+          detail: item.producto.nombre,
+          life: 2500,
+        });
+      },
     });
   }
 
   protected vaciar(): void {
-    if (confirm('¿Vaciar todo el carrito?')) {
-      this.cart.vaciar();
-    }
+    this.confirmationService.confirm({
+      header: 'Vaciar carrito',
+      message: '¿Querés quitar todos los productos del carrito?',
+      icon: 'pi pi-exclamation-triangle',
+      acceptButtonProps: { label: 'Sí, vaciar', severity: 'danger' },
+      rejectButtonProps: { label: 'Cancelar', severity: 'secondary', outlined: true },
+      accept: () => {
+        this.cart.vaciar();
+        this.messageService.add({ severity: 'info', summary: 'Carrito vaciado', life: 2500 });
+      },
+    });
   }
 
   protected finalizarCompra(): void {
