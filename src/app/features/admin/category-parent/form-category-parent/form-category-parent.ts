@@ -3,7 +3,6 @@ import { Component, inject, OnInit } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { JsonPipe } from '@angular/common';
 import { CategoryService } from '../../category/category.service';
 import { Categoria } from '../../../../core/models/category.model';
 import { MessageService } from 'primeng/api';
@@ -11,7 +10,7 @@ import { MessageService } from 'primeng/api';
 @Component({
     selector: 'app-form-category-parent',
     standalone: true,
-    imports: [ButtonModule, InputTextModule, ReactiveFormsModule, JsonPipe],
+    imports: [ButtonModule, InputTextModule, ReactiveFormsModule,],
     templateUrl: './form-category-parent.html'
 })
 export class FormParentCategoryComponent implements OnInit {
@@ -20,7 +19,6 @@ export class FormParentCategoryComponent implements OnInit {
     private router = inject(Router);
     private toastService = inject(MessageService);
 
-    showDebug: boolean = true;
 
     // nombre del campo padre
     formCategoryComponent = this.fb.group({

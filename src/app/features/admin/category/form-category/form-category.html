@@ -1,73 +1,73 @@
-<div class="p-6 md:p-10 max-w-[1440px] mx-auto w-full">
+<div class="p-6 md:p-10 max-w-4xl mx-auto w-full">
 
-    <div class="flex justify-between items-center mb-6">
-        <div>
-            <h1 class="text-3xl font-bold text-surface-900 dark:text-surface-0">
-                Crear nueva categoria
-            </h1>
-            <p class="text-md text-surface-500 mt-1 max-w-2xl">Agrega nuevas categorias de productos al inventario</p>
-        </div>
-
-        <div class="flex gap-4">
-            <p-button label="Cancelar" [raised]="true" severity="secondary"
-                [routerLink]="['/admin/dashboard/category/list']" />
-            <p-button label="Guardar Categoria" [raised]="true" severity="primary" icon="fa-regular fa-save"
-                [disabled]="formCategoryComponent.invalid" (onClick)="guardarCategoria()" />
-        </div>
+  <!-- ===== Encabezado ===== -->
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+    <div>
+      <h1 class="text-3xl font-bold text-surface-900 dark:text-surface-0">
+        {{ esEdicion ? 'Editar categoría' : 'Nueva categoría' }}
+      </h1>
+      <p class="text-sm text-surface-500 mt-1">
+        {{ esEdicion
+          ? 'Modificá el nombre o la categoría madre.'
+          : 'Creá una subcategoría para organizar los productos del catálogo.' }}
+      </p>
     </div>
 
-    <form [formGroup]="formCategoryComponent" class="grid lg:grid-cols-3 sm:grid-cols-1 gap-4">
-
-        <div class="grid lg:grid-cols-3 sm:grid-cols-1 gap-4">
-            <section class="col-span-2 bg-surface-100 p-6 rounded-xl border border-surface-300 shadow-sm">
-                <h3 class="text-lg font-bold mb-4">
-                    <span class="fa-solid fa-circle-info text-surface-800 mr-1"></span>
-                    Información General
-                </h3>
-
-                <div class="space-y-4">
-                    <div>
-                        <label class="block text-sm font-medium text-slate-700 mb-1">Nombre de la categoría</label>
-                        <input pInputText type="text" class="form-input w-full" formControlName="nombre"
-                            placeholder="Ingrese el nombre de la categoría"
-                            [invalid]="formCategoryComponent.get('nombre')?.invalid && formCategoryComponent.get('nombre')?.touched" />
-
-                        @if(formCategoryComponent.get('nombre')?.invalid &&
-                        formCategoryComponent.get('nombre')?.touched){
-                        <small class="text-xs text-red-600">Nombre requerido para la categoría</small>
-                        }
-                    </div>
-
-                </div>
-            </section>
-
-            <section class="bg-surface-100 p-6 rounded-xl border border-surface-300 shadow-sm">
-                <h3 class="text-lg font-bold mb-4">
-                    <span class="pi pi-sitemap text-blue-600 mr-1"></span>
-                    Organización
-                </h3>
-
-                <div class="grid lg:grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-sm font-medium text-gray-600 mb-1">Categoria Madre</label>
-
-                        <p-select formControlName="categoria_madre_id" 
-                           [options]="categoriasPadre()"
-                            optionLabel="nombre" 
-                            optionValue="id" [showClear]="true"
-                            placeholder="Selecciona una categoría madre" class="w-full" appendTo="body" />
-                    </div>
-                </div>
-            </section>
-        </div>
-    </form>
-
-    <!-- Debug: prueba para desarrollo -->
-    @if (showDebug) {
-    <div class="mt-6 p-4 bg-surface-100 rounded-lg text-xs">
-        <pre>{{ formCategoryComponent.value | json }}</pre>
-        <pre>Formulario es Valido: {{ formCategoryComponent.valid | json }}</pre>
+    <div class="flex gap-3">
+      <p-button label="Cancelar" icon="pi pi-times" severity="secondary" [outlined]="true"
+        [routerLink]="['/admin/dashboard/category/list']" />
+      <p-button [label]="esEdicion ? 'Guardar cambios' : 'Guardar categoría'" icon="pi pi-check"
+        [disabled]="formCategoryComponent.invalid" (onClick)="guardarCategoria()" />
     </div>
-    }
+  </div>
 
+  <!-- ===== Formulario ===== -->
+  <form [formGroup]="formCategoryComponent"
+    class="bg-surface-0 dark:bg-surface-900 border border-surface-200 dark:border-surface-700 rounded-xl shadow-sm">
+
+    <!-- Información general -->
+    <section class="p-6 border-b border-surface-200 dark:border-surface-700">
+      <h3 class="flex items-center gap-2 text-lg font-semibold text-surface-900 dark:text-surface-0 mb-1">
+        <i class="pi pi-info-circle text-primary"></i>
+        Información general
+      </h3>
+      <p class="text-sm text-surface-500 mb-5">Así se va a mostrar la categoría en la tienda.</p>
+
+      <div class="flex flex-col gap-2">
+        <label for="nombre" class="text-sm font-medium text-surface-700 dark:text-surface-200">
+          Nombre de la categoría <span class="text-red-500">*</span>
+        </label>
+        <input id="nombre" pInputText type="text" formControlName="nombre" class="w-full"
+          placeholder="Ej: Mesas de comedor"
+          [invalid]="formCategoryComponent.get('nombre')?.invalid && formCategoryComponent.get('nombre')?.touched" />
+
+        @if (formCategoryComponent.get('nombre')?.invalid && formCategoryComponent.get('nombre')?.touched) {
+          <small class="text-red-600">
+            <i class="pi pi-exclamation-circle mr-1"></i>
+            El nombre es obligatorio (entre 3 y 50 caracteres).
+          </small>
+        }
+      </div>
+    </section>
+
+    <!-- Organización -->
+    <section class="p-6">
+      <h3 class="flex items-center gap-2 text-lg font-semibold text-surface-900 dark:text-surface-0 mb-1">
+        <i class="pi pi-sitemap text-primary"></i>
+        Organización
+      </h3>
+      <p class="text-sm text-surface-500 mb-5">
+        Elegí dentro de qué categoría madre va a aparecer (por ejemplo: <b>Comedor</b> → Mesas).
+      </p>
+
+      <div class="flex flex-col gap-2">
+        <label for="madre" class="text-sm font-medium text-surface-700 dark:text-surface-200">
+          Categoría madre
+        </label>
+        <p-select inputId="madre" formControlName="categoria_madre_id" [options]="categoriasPadre()"
+          optionLabel="nombre" optionValue="id" [showClear]="true" [filter]="true" filterBy="nombre"
+          placeholder="Seleccioná una categoría madre" styleClass="w-full" appendTo="body" />
+      </div>
+    </section>
+  </form>
 </div>

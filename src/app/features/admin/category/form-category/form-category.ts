@@ -7,7 +7,6 @@ import { Select } from 'primeng/select';
 import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { JsonPipe } from '@angular/common';
 import { CategoryService } from '../category.service';
 import { Categoria } from '../../../../core/models/category.model';
 import { MessageService } from 'primeng/api';
@@ -17,7 +16,7 @@ import { MessageService } from 'primeng/api';
     selector: 'app-form-category',
     standalone: true,
     imports: [Button, InputTextModule, TextareaModule, Select, IconFieldModule, InputIconModule, RouterLink,
-        ReactiveFormsModule, JsonPipe
+        ReactiveFormsModule,
     ],
     templateUrl: './form-category.html'
 })
@@ -29,10 +28,10 @@ export class FormCategoryComponent {
     private toastService = inject(MessageService);
 
     protected categoriasPadre = signal<Categoria[]>([]);
+        /** true si se entró desde "Editar" (cambia el título y el botón) */
+    protected esEdicion = this.categoriaService.categoria_editar() != null;
 
 
-    //muestra el bloque de debug para desarrollo, se puede eliminar en produccion
-    showDebug: boolean = true;
 
     formCategoryComponent = this.fb.group({
         nombre: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(50)]],
