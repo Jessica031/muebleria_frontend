@@ -66,6 +66,7 @@ export class Inicio {
         perPage: 12,
         orden: 'recientes',
         categoriaId: null,
+        marcaId: null,
         q: '',
         precioMin: null,
         precioMax: null,

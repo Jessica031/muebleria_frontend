@@ -11,7 +11,7 @@ import { MessageService } from 'primeng/api';
 @Component({
     selector: 'app-form-category-parent',
     standalone: true,
-    imports: [ButtonModule, InputTextModule, RouterLink, ReactiveFormsModule, JsonPipe],
+    imports: [ButtonModule, InputTextModule, ReactiveFormsModule, JsonPipe],
     templateUrl: './form-category-parent.html'
 })
 export class FormParentCategoryComponent implements OnInit {

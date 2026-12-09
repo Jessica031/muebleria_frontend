@@ -1,5 +1,6 @@
-import { RouterModule, Router } from '@angular/router';
-import { Component, inject, OnInit } from '@angular/core';
+import { RouterModule, Router, ActivatedRoute } from '@angular/router';
+import { Component, inject, OnInit, OnDestroy } from '@angular/core';
+import { MessageService } from 'primeng/api';
 import { CommonModule } from '@angular/common';
 import { ButtonModule } from 'primeng/button';
 import { SelectModule } from 'primeng/select';
@@ -8,7 +9,7 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { InputText } from 'primeng/inputtext';
 import { Textarea } from 'primeng/textarea';
 
-import { ProductService } from '../producto.service'; 
+import { ProductService } from '../producto.service';
 import { Producto } from '../../../../core/models/producto.model';
 import { Categoria } from '../../../../core/models/category.model';
 import { Brand } from '../../../../core/models/brand.model';
@@ -28,22 +29,25 @@ import { Brand } from '../../../../core/models/brand.model';
   ],
   templateUrl: './form-producto.html',
 })
-export class FormProductComponent implements OnInit {
+export class FormProductComponent implements OnInit, OnDestroy {
   private fb = inject(NonNullableFormBuilder);
   private router = inject(Router);
   private productService = inject(ProductService);
 
+  private route = inject(ActivatedRoute);
+  private messageService = inject(MessageService);
+
   isEditMode = false;
   previewUrl: string | null = null;
-  showDebug = true;
+  showDebug = false;
 
   // 1. Inicialización directa del formulario
   formProduct = this.fb.group({
     nombre: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(100)]],
-    descripcion: ['', [Validators.minLength(10)]], 
-    categoria_id: [null as number | null, Validators.required], 
+    descripcion: ['', [Validators.minLength(10)]],
+    categoria_id: [null as number | null, Validators.required],
     marca_id: [null as number | null, Validators.required],
-    estado: ['Activo', Validators.required], 
+    estado: ['Activo', Validators.required],
     precio: [null as number | null, [Validators.required, Validators.min(0.01)]],
     stock: [0, [Validators.required, Validators.min(0)]],
     url_imagen: [''],
@@ -67,8 +71,13 @@ export class FormProductComponent implements OnInit {
       this.marcasOptions = marcas;
     });
 
+    const idEnUrl = this.route.snapshot.paramMap.get('id');
+    if (!idEnUrl) {
+      this.productService.limpiarProductEditar();
+    }
+
     const productAEditar = this.productService.product_editar();
-    
+
     if (productAEditar != null) {
       this.isEditMode = true;
       this.formProduct.patchValue({
@@ -83,6 +92,11 @@ export class FormProductComponent implements OnInit {
       });
       this.previewUrl = productAEditar.url_imagen || null;
     }
+  }
+
+  // Al salir del formulario (guardar, cancelar o ir a otra página) se borra el producto en edición
+  ngOnDestroy(): void {
+    this.productService.limpiarProductEditar();
   }
 
   onImageSelected(event: Event): void {
@@ -106,20 +120,39 @@ export class FormProductComponent implements OnInit {
 
     if (this.isEditMode && productAEditar?.id) {
       this.productService.actualizarProduct(productAEditar.id, productData).subscribe({
-        next: (data) => {
-          alert('Producto actualizado');
+        next: () => {
+          this.messageService.add({
+            severity: 'success',
+            summary: 'Producto actualizado',
+            detail: `"${productData.nombre}" se guardó correctamente`,
+            life: 3000,
+          });
           this.router.navigate(['/admin/dashboard/product']);
         },
-        error: (err) => console.error('Error al actualizar:', err)
+        error: () => this.mostrarError('No se pudo actualizar el producto'),
       });
     } else {
       this.productService.guardarProduct(productData).subscribe({
-        next: (data) => {
-          alert('Producto creado');
+        next: () => {
+          this.messageService.add({
+            severity: 'success',
+            summary: 'Producto creado',
+            detail: `"${productData.nombre}" se agregó al catálogo`,
+            life: 3000,
+          });
           this.router.navigate(['/admin/dashboard/product']);
         },
-        error: (err) => console.error('Error al crear:', err)
+        error: () => this.mostrarError('No se pudo crear el producto'),
       });
     }
+  }
+
+    private mostrarError(titulo: string): void {
+    this.messageService.add({
+      severity: 'error',
+      summary: titulo,
+      detail: 'Revisá los datos o intentá de nuevo en unos segundos',
+      life: 4000,
+    });
   }
 }

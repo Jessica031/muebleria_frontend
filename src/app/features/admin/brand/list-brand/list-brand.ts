@@ -10,7 +10,7 @@ import {FilterService} from 'primeng/api';
 
 @Component({
   selector: 'app-list-brand',
-  imports: [ButtonModule, TableModule, SkeletonModule, TagModule, RouterLink], 
+  imports: [ButtonModule, TableModule, SkeletonModule, TagModule], 
   templateUrl: './list-brand.html',
   styles: ``,
 })

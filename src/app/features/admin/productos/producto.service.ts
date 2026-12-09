@@ -33,6 +33,10 @@ export class ProductService {
     this._product_editar.set(product);
   }
 
+  limpiarProductEditar() {
+    this._product_editar.set(null);
+  }
+
   obtenerProducts() {
     return this.httpClient.get<any>(this.apiURL);
   }
@@ -48,7 +52,7 @@ export class ProductService {
   eliminarProduct(id: number) {
     return this.httpClient.delete<any>(`${this.apiURL}/${id}`, { headers: this.headers() });
   }
-  
+
   // categorias y marcas
   obtenerCategorias() {
     return this.httpClient.get<ApiCollection<Categoria>>(this.apiURLCategorias).pipe(
