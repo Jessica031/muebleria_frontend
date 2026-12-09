@@ -21,6 +21,11 @@ export class ProductService {
   private apiURLCategorias = 'http://127.0.0.1:8000/api/categorias';
   private apiURLMarcas = 'http://127.0.0.1:8000/api/marcas';
 
+  /** Header con el token del admin logueado (lo exige Laravel para crear/editar/borrar) */
+  private headers() {
+    return { Authorization: `Bearer ${localStorage.getItem('access_token')}` };
+  }
+
   private _product_editar = signal<Producto | null>(null);
   product_editar = this._product_editar.asReadonly();
 
@@ -33,17 +38,17 @@ export class ProductService {
   }
 
   guardarProduct(product: Producto) {
-    return this.httpClient.post<any>(this.apiURL, product);
+    return this.httpClient.post<any>(this.apiURL, product, { headers: this.headers() });
   }
 
   actualizarProduct(id: number, product: Producto) {
-    return this.httpClient.put<any>(`${this.apiURL}/${id}`, product);
+    return this.httpClient.put<any>(`${this.apiURL}/${id}`, product, { headers: this.headers() });
   }
 
   eliminarProduct(id: number) {
-    return this.httpClient.delete<any>(`${this.apiURL}/${id}`);
+    return this.httpClient.delete<any>(`${this.apiURL}/${id}`, { headers: this.headers() });
   }
-
+  
   // categorias y marcas
   obtenerCategorias() {
     return this.httpClient.get<ApiCollection<Categoria>>(this.apiURLCategorias).pipe(
