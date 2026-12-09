@@ -6,7 +6,7 @@ import { TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
 import { BrandService } from '../brand.service';
 import { Brand } from '../../../../core/models/brand.model';
-import {FilterService} from 'primeng/api';
+import { ConfirmationService, FilterService, MessageService } from 'primeng/api';
 
 @Component({
   selector: 'app-list-brand',
@@ -18,6 +18,8 @@ export class ListBrand implements OnInit {
   private brandService = inject(BrandService);
   private router = inject(Router);
   private filterService = inject(FilterService);
+  private confirmationService = inject(ConfirmationService);
+  private messageService = inject(MessageService);
 
   protected brands = signal<Brand[]>([]);
 
@@ -59,11 +61,29 @@ export class ListBrand implements OnInit {
     this.router.navigate(['/admin/dashboard/form-brand']);
   }
 
-  eliminarBrand(id: number) {
-    if(confirm('¿Estás seguro de que deseas eliminar esta marca?')) {
-      this.brandService.eliminarBrand(id).subscribe(() => {
-        this.obtenerBrands(); 
-      });
-    }
+    eliminarBrand(id: number) {
+    this.confirmationService.confirm({
+      header: 'Eliminar marca',
+      message: '¿Seguro que querés eliminar esta marca? Esta acción no se puede deshacer.',
+      icon: 'pi pi-exclamation-triangle',
+      acceptButtonProps: { label: 'Sí, eliminar', severity: 'danger' },
+      rejectButtonProps: { label: 'Cancelar', severity: 'secondary', outlined: true },
+      accept: () => {
+        this.brandService.eliminarBrand(id).subscribe({
+          next: () => {
+            this.messageService.add({ severity: 'success', summary: 'Marca eliminada', life: 3000 });
+            this.obtenerBrands();
+          },
+          error: () => {
+            this.messageService.add({
+              severity: 'error',
+              summary: 'No se pudo eliminar la marca',
+              detail: 'Puede que tenga productos asociados',
+              life: 4000,
+            });
+          },
+        });
+      },
+    });
   }
 }
