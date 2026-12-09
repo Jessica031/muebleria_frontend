@@ -16,80 +16,57 @@
           <h2 class="mb-3 font-semibold text-stone-800">Categorías</h2>
           <ul class="flex flex-row flex-wrap gap-1 lg:flex-col">
             <li>
-              <button
-                type="button"
-                class="w-full rounded-lg px-3 py-2 text-left text-sm transition-colors"
+              <button type="button" class="w-full rounded-lg px-3 py-2 text-left text-sm transition-colors"
                 [class]="f.categoriaId === null ? 'bg-amber-800 font-medium text-white' : 'text-stone-700 hover:bg-stone-100'"
-                (click)="seleccionarCategoria(null)"
-              >
+                (click)="seleccionarCategoria(null)">
                 Todas
               </button>
             </li>
             @for (madre of arbolCategorias(); track madre.id) {
-              <li>
-                <button
-                  type="button"
-                  class="w-full rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors"
-                  [class]="f.categoriaId === madre.id ? 'bg-amber-800 text-white' : 'text-stone-800 hover:bg-stone-100'"
-                  (click)="seleccionarCategoria(madre.id ?? null)"
-                >
-                  {{ madre.nombre }}
-                </button>
-                @if (madre.hijas.length) {
-                  <ul class="ml-3 mt-1 hidden flex-col gap-1 border-l border-stone-200 pl-2 lg:flex">
-                    @for (hija of madre.hijas; track hija.id) {
-                      <li>
-                        <button
-                          type="button"
-                          class="w-full rounded-lg px-3 py-1.5 text-left text-sm transition-colors"
-                          [class]="f.categoriaId === hija.id ? 'bg-amber-800 font-medium text-white' : 'text-stone-600 hover:bg-stone-100'"
-                          (click)="seleccionarCategoria(hija.id ?? null)"
-                        >
-                          {{ hija.nombre }}
-                        </button>
-                      </li>
-                    }
-                  </ul>
+            <li>
+              <button type="button" class="w-full rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors"
+                [class]="f.categoriaId === madre.id ? 'bg-amber-800 text-white' : 'text-stone-800 hover:bg-stone-100'"
+                (click)="seleccionarCategoria(madre.id ?? null)">
+                {{ madre.nombre }}
+              </button>
+              @if (madre.hijas.length) {
+              <ul class="ml-3 mt-1 hidden flex-col gap-1 border-l border-stone-200 pl-2 lg:flex">
+                @for (hija of madre.hijas; track hija.id) {
+                <li>
+                  <button type="button" class="w-full rounded-lg px-3 py-1.5 text-left text-sm transition-colors"
+                    [class]="f.categoriaId === hija.id ? 'bg-amber-800 font-medium text-white' : 'text-stone-600 hover:bg-stone-100'"
+                    (click)="seleccionarCategoria(hija.id ?? null)">
+                    {{ hija.nombre }}
+                  </button>
+                </li>
                 }
-              </li>
+              </ul>
+              }
+            </li>
             }
           </ul>
         </div>
 
+        <div class="flex flex-col gap-2">
+          <h2 class="font-semibold text-stone-800">Marca</h2>
+          <p-select [options]="marcas()" optionLabel="nombre" optionValue="id" placeholder="Todas las marcas"
+            [showClear]="true" [ngModel]="f.marcaId" (ngModelChange)="seleccionarMarca($event ?? null)"
+            styleClass="w-full" ariaLabel="Filtrar por marca" />
+        </div>
         <form (ngSubmit)="aplicarPrecio()" class="flex flex-col gap-2">
           <h2 class="font-semibold text-stone-800">Precio</h2>
           <div class="flex gap-2">
-            <input
-              pInputText
-              type="number"
-              min="0"
-              placeholder="Mín."
-              name="precioMin"
-              class="w-full"
-              [(ngModel)]="precioMin"
-            />
-            <input
-              pInputText
-              type="number"
-              min="0"
-              placeholder="Máx."
-              name="precioMax"
-              class="w-full"
-              [(ngModel)]="precioMax"
-            />
+            <input pInputText type="number" min="0" placeholder="Mín." name="precioMin" class="w-full"
+              [(ngModel)]="precioMin" />
+            <input pInputText type="number" min="0" placeholder="Máx." name="precioMax" class="w-full"
+              [(ngModel)]="precioMax" />
           </div>
           <p-button type="submit" label="Aplicar" size="small" [outlined]="true" styleClass="w-full" />
         </form>
 
         @if (hayFiltros()) {
-          <p-button
-            label="Limpiar filtros"
-            icon="pi pi-filter-slash"
-            size="small"
-            [text]="true"
-            severity="secondary"
-            (onClick)="limpiarFiltros()"
-          />
+        <p-button label="Limpiar filtros" icon="pi pi-filter-slash" size="small" [text]="true" severity="secondary"
+          (onClick)="limpiarFiltros()" />
         }
       </div>
     </aside>
@@ -98,14 +75,8 @@
     <div class="flex min-w-0 flex-1 flex-col gap-6">
       <!-- Búsqueda (CU-GP-C-004) -->
       <form (ngSubmit)="buscar()" class="flex gap-2" role="search">
-        <input
-          pInputText
-          type="search"
-          name="q"
-          placeholder="Buscar por nombre o descripción…"
-          class="w-full"
-          [(ngModel)]="terminoBusqueda"
-        />
+        <input pInputText type="search" name="q" placeholder="Buscar por nombre o descripción…" class="w-full"
+          [(ngModel)]="terminoBusqueda" />
         <p-button type="submit" icon="pi pi-search" ariaLabel="Buscar" />
       </form>
 
@@ -113,73 +84,61 @@
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           @if (categoriaActual(); as cat) {
-            <h2 class="text-xl font-semibold text-stone-800">{{ cat.nombre }}</h2>
+          <h2 class="text-xl font-semibold text-stone-800">{{ cat.nombre }}</h2>
           }
           @if (f.q) {
-            <p class="text-sm text-stone-600">
-              Resultados para <strong>"{{ f.q }}"</strong>
-              <button type="button" class="ml-2 text-amber-800 hover:underline" (click)="limpiarBusqueda()">
-                Quitar
-              </button>
-            </p>
+          <p class="text-sm text-stone-600">
+            Resultados para <strong>"{{ f.q }}"</strong>
+            <button type="button" class="ml-2 text-amber-800 hover:underline" (click)="limpiarBusqueda()">
+              Quitar
+            </button>
+          </p>
           }
           @if (!cargando() && !error()) {
-            <p class="text-sm text-stone-500">
-              {{ total() }} {{ total() === 1 ? 'producto' : 'productos' }}
-            </p>
+          <p class="text-sm text-stone-500">
+            {{ total() }} {{ total() === 1 ? 'producto' : 'productos' }}
+          </p>
           }
         </div>
 
-        <p-select
-          [options]="opcionesOrden"
-          optionLabel="label"
-          optionValue="value"
-          [ngModel]="f.orden"
-          (ngModelChange)="cambiarOrden($event)"
-          styleClass="w-full sm:w-60"
-          ariaLabel="Ordenar por"
-        />
+        <p-select [options]="opcionesOrden" optionLabel="label" optionValue="value" [ngModel]="f.orden"
+          (ngModelChange)="cambiarOrden($event)" styleClass="w-full sm:w-60" ariaLabel="Ordenar por" />
       </div>
 
       <!-- Contenido -->
       @if (cargando()) {
-        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
-          @for (i of [1, 2, 3, 4, 5, 6]; track i) {
-            <p-skeleton height="22rem" borderRadius="0.75rem" />
-          }
-        </div>
-      } @else if (error()) {
-        <div class="flex flex-col items-center gap-4 rounded-xl border border-red-200 bg-red-50 p-10 text-center">
-          <i class="pi pi-exclamation-triangle text-4xl text-red-500"></i>
-          <p class="text-stone-700">No pudimos cargar los productos. Probá de nuevo en unos segundos.</p>
-          <p-button label="Reintentar" icon="pi pi-refresh" [outlined]="true" (onClick)="reintentar()" />
-        </div>
-      } @else if (productos().length === 0) {
-        <!-- Flujos alternativos: catálogo vacío / categoría sin stock / filtro sin productos / sin coincidencias -->
-        <div class="flex flex-col items-center gap-4 rounded-xl border border-stone-200 bg-stone-50 p-10 text-center">
-          <i class="pi pi-box text-5xl text-stone-400"></i>
-          <p class="text-lg text-stone-700">{{ mensajeVacio() }}</p>
-          @if (hayFiltros()) {
-            <p-button label="Ver todo el catálogo" [outlined]="true" (onClick)="limpiarFiltros()" />
-          }
-        </div>
-      } @else {
-        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
-          @for (producto of productos(); track producto.id) {
-            <app-card-producto [producto]="producto" (agregar)="agregarAlCarrito($event)" />
-          }
-        </div>
-
-        <!-- Paginación (CU-GP-C-001 paso 3) -->
-        @if (total() > f.perPage) {
-          <p-paginator
-            [first]="(f.page - 1) * f.perPage"
-            [rows]="f.perPage"
-            [totalRecords]="total()"
-            [rowsPerPageOptions]="tamaniosPagina"
-            (onPageChange)="cambiarPagina($event)"
-          />
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
+        @for (i of [1, 2, 3, 4, 5, 6]; track i) {
+        <p-skeleton height="22rem" borderRadius="0.75rem" />
         }
+      </div>
+      } @else if (error()) {
+      <div class="flex flex-col items-center gap-4 rounded-xl border border-red-200 bg-red-50 p-10 text-center">
+        <i class="pi pi-exclamation-triangle text-4xl text-red-500"></i>
+        <p class="text-stone-700">No pudimos cargar los productos. Probá de nuevo en unos segundos.</p>
+        <p-button label="Reintentar" icon="pi pi-refresh" [outlined]="true" (onClick)="reintentar()" />
+      </div>
+      } @else if (productos().length === 0) {
+      <!-- Flujos alternativos: catálogo vacío / categoría sin stock / filtro sin productos / sin coincidencias -->
+      <div class="flex flex-col items-center gap-4 rounded-xl border border-stone-200 bg-stone-50 p-10 text-center">
+        <i class="pi pi-box text-5xl text-stone-400"></i>
+        <p class="text-lg text-stone-700">{{ mensajeVacio() }}</p>
+        @if (hayFiltros()) {
+        <p-button label="Ver todo el catálogo" [outlined]="true" (onClick)="limpiarFiltros()" />
+        }
+      </div>
+      } @else {
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
+        @for (producto of productos(); track producto.id) {
+        <app-card-producto [producto]="producto" (agregar)="agregarAlCarrito($event)" />
+        }
+      </div>
+
+      <!-- Paginación (CU-GP-C-001 paso 3) -->
+      @if (total() > f.perPage) {
+      <p-paginator [first]="(f.page - 1) * f.perPage" [rows]="f.perPage" [totalRecords]="total()"
+        [rowsPerPageOptions]="tamaniosPagina" (onPageChange)="cambiarPagina($event)" />
+      }
       }
     </div>
   </div>

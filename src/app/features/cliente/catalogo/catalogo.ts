@@ -155,7 +155,7 @@ export class Catalogo {
       return `Actualmente no tenemos stock de productos en ${this.categoriaActual()?.nombre ?? 'esta categoría'}`;
     }
     // CU-GP-C-002: Marca sin stock
-        if (f.marcaId !== null) return 'No hay productos disponibles de esta marca';
+    if (f.marcaId !== null) return 'No hay productos disponibles de esta marca';
     // CU-GP-C-001: Catálogo vacío
     return 'Disculpa, no hay productos disponibles por el momento.';
   });
