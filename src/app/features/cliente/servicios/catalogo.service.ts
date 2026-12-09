@@ -6,6 +6,7 @@ import { environment } from '../../../../environments/environments';
 import { FiltrosCatalogo, Paginado } from '../../../core/models/catalogo.model';
 import { Categoria } from '../../../core/models/category.model';
 import { Producto } from '../../../core/models/producto.model';
+import { Brand } from '../../../core/models/brand.model';
 
 @Injectable({ providedIn: 'root' })
 export class CatalogoService {
@@ -13,7 +14,6 @@ export class CatalogoService {
   private readonly apiURL = `${environment.apiURL}catalogo`;
 
   /**
-   * CU-GP-C-001 / 002 / 004.
    * El backend SIEMPRE filtra estado = 'Activo' y stock > 0;
    * acá solo mandamos los filtros que eligió el cliente.
    */
@@ -24,6 +24,7 @@ export class CatalogoService {
       .set('orden', filtros.orden);
 
     if (filtros.categoriaId !== null) params = params.set('categoria_id', filtros.categoriaId);
+    if (filtros.marcaId !== null) params = params.set('marca_id', filtros.marcaId);
     if (filtros.q) params = params.set('q', filtros.q);
     if (filtros.precioMin !== null) params = params.set('precio_min', filtros.precioMin);
     if (filtros.precioMax !== null) params = params.set('precio_max', filtros.precioMax);
@@ -37,6 +38,10 @@ export class CatalogoService {
    */
   getProducto(id: number): Observable<Producto> {
     return this.http.get<Producto>(`${this.apiURL}/productos/${id}`);
+  }
+
+  getMarcas(): Observable<Brand[]> {
+    return this.http.get<Brand[]>(`${this.apiURL}/marcas`);
   }
 
   getCategorias(): Observable<Categoria[]> {

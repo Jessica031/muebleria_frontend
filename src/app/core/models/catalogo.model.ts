@@ -16,6 +16,7 @@ export interface FiltrosCatalogo {
   perPage: number;
   orden: OrdenCatalogo;
   categoriaId: number | null;
+  marcaId: number | null;
   q: string;
   precioMin: number | null;
   precioMax: number | null;

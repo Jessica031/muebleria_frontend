@@ -31,11 +31,13 @@ function leerFiltros(params: ParamMap): FiltrosCatalogo {
   const orden = params.get('orden') as OrdenCatalogo;
   const perPage = Number(params.get('per_page'));
 
+
   return {
     page: Math.max(1, Math.floor(numeroONull(params.get('page')) ?? 1)),
     perPage: TAMANIOS_PAGINA.includes(perPage) ? perPage : TAMANIOS_PAGINA[0],
     orden: ORDENES.includes(orden) ? orden : 'recientes',
     categoriaId: numeroONull(params.get('categoria')),
+    marcaId: numeroONull(params.get('marca')),
     q: (params.get('q') ?? '').trim(),
     precioMin: numeroONull(params.get('precio_min')),
     precioMax: numeroONull(params.get('precio_max')),
@@ -72,7 +74,7 @@ export class Catalogo {
   ];
   protected readonly tamaniosPagina = TAMANIOS_PAGINA;
 
-  // ---------- Estado ----------
+  // -----Estado ------
   private readonly filtros$ = this.route.queryParamMap.pipe(map(leerFiltros));
   private readonly recargar$ = new BehaviorSubject<void>(undefined);
 
@@ -82,6 +84,11 @@ export class Catalogo {
 
   protected readonly categorias = toSignal(
     this.catalogoService.getCategorias().pipe(catchError(() => of([]))),
+    { initialValue: [] },
+  );
+
+  protected readonly marcas = toSignal(
+    this.catalogoService.getMarcas().pipe(catchError(() => of([]))),
     { initialValue: [] },
   );
 
@@ -128,7 +135,11 @@ export class Catalogo {
   );
 
   protected readonly hayFiltros = computed(
-    () => this.filtros().categoriaId !== null || this.filtros().q !== '' || this.hayFiltroPrecio(),
+    () =>
+      this.filtros().categoriaId !== null ||
+      this.filtros().marcaId !== null ||
+      this.filtros().q !== '' ||
+      this.hayFiltroPrecio(),
   );
 
   /** Mensaje según el flujo alternativo que corresponda */
@@ -143,6 +154,8 @@ export class Catalogo {
     if (f.categoriaId !== null) {
       return `Actualmente no tenemos stock de productos en ${this.categoriaActual()?.nombre ?? 'esta categoría'}`;
     }
+    // CU-GP-C-002: Marca sin stock
+        if (f.marcaId !== null) return 'No hay productos disponibles de esta marca';
     // CU-GP-C-001: Catálogo vacío
     return 'Disculpa, no hay productos disponibles por el momento.';
   });
@@ -165,6 +178,10 @@ export class Catalogo {
 
   protected seleccionarCategoria(id: number | null): void {
     this.actualizarUrl({ categoria: id });
+  }
+
+  protected seleccionarMarca(id: number | null): void {
+    this.actualizarUrl({ marca: id });
   }
 
   protected buscar(): void {
